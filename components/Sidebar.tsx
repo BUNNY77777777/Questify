@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  useEffect,
   useState,
   type ComponentType,
   type PointerEvent as ReactPointerEvent,
@@ -89,16 +90,25 @@ const NAV_ITEMS: NavItem[] = [
 
 const WORDMARK = APP_NAME.toUpperCase();
 
-function NavLink({ label, href, badge, Icon, active }: NavItem & { active: boolean }) {
+function NavLink({
+  label,
+  href,
+  badge,
+  Icon,
+  active,
+  onSelect,
+}: NavItem & { active: boolean; onSelect: (href: string) => void }) {
   const [hovered, setHovered] = useState(false);
   const { x, y, onPointerMove, onPointerLeave } = useMagnetic();
 
   return (
     <MotionLink
       href={href}
+      prefetch={true}
       aria-current={active ? "page" : undefined}
       style={{ x, y }}
       whileTap={TAP_PRESS}
+      onClick={() => onSelect(href)}
       onPointerEnter={() => setHovered(true)}
       onPointerMove={onPointerMove}
       onPointerLeave={() => {
@@ -106,7 +116,7 @@ function NavLink({ label, href, badge, Icon, active }: NavItem & { active: boole
         onPointerLeave();
       }}
       className={[
-        "relative flex shrink-0 items-center gap-3 rounded-lg px-3.5 py-2.5 text-sm font-medium whitespace-nowrap transition-colors",
+        "relative flex shrink-0 items-center gap-3 rounded-lg px-3.5 py-2.5 text-sm font-medium whitespace-nowrap transition-[color,background-color,opacity] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]",
         active
           ? "text-[#F4F4F5]"
           : "text-[#A1A1AA] hover:bg-[#0D0D0D] hover:text-[#F4F4F5]",
@@ -116,12 +126,12 @@ function NavLink({ label, href, badge, Icon, active }: NavItem & { active: boole
         <motion.span
           layoutId="sidebar-active"
           transition={SPRING_CRISP}
-          className="absolute inset-0 rounded-lg bg-gradient-to-r from-[#5C111B] to-transparent"
+          className="absolute inset-0 rounded-lg bg-gradient-to-r from-[#5C111B] to-transparent will-change-transform"
         />
       ) : null}
 
       <Icon
-        className={`relative z-10 h-[18px] w-[18px] shrink-0 ${active ? "text-[#F4F4F5]" : "text-[#8A8A90]"}`}
+        className={`relative z-10 h-[18px] w-[18px] shrink-0 transition-colors duration-150 ${active ? "text-[#F4F4F5]" : "text-[#8A8A90]"}`}
       />
       <span className="relative z-10">{label}</span>
       {typeof badge === "number" && badge > 0 ? (
@@ -135,8 +145,8 @@ function NavLink({ label, href, badge, Icon, active }: NavItem & { active: boole
           aria-hidden="true"
           initial={false}
           animate={{ scaleX: hovered ? 1 : 0 }}
-          transition={{ duration: 0.25, ease: EASE_SMOOTH }}
-          className="pointer-events-none absolute inset-x-3.5 bottom-1 h-px origin-left bg-[#8F2432]"
+          transition={{ duration: 0.16, ease: EASE_SMOOTH }}
+          className="pointer-events-none absolute inset-x-3.5 bottom-1 h-px origin-left bg-[#8F2432] will-change-transform"
         />
       ) : null}
     </MotionLink>
@@ -149,6 +159,7 @@ export default function Sidebar({
   comebackCount?: number;
 }) {
   const pathname = usePathname();
+  const [pendingHref, setPendingHref] = useState<string | null>(null);
   const {
     x: ctaX,
     y: ctaY,
@@ -156,7 +167,12 @@ export default function Sidebar({
     onPointerLeave: onCtaLeave,
   } = useMagnetic();
 
+  useEffect(() => {
+    setPendingHref(null);
+  }, [pathname]);
+
   function isActive(href: string) {
+    if (pendingHref) return pendingHref === href;
     return pathname === href || pathname.startsWith(`${href}/`);
   }
 
@@ -165,6 +181,8 @@ export default function Sidebar({
       <div className="flex items-center px-6 py-6">
         <Link
           href="/dashboard"
+          prefetch={true}
+          onClick={() => setPendingHref("/dashboard")}
           className="font-wordmark text-lg font-extrabold tracking-[0.18em] text-[#F4F4F5] transition-colors hover:text-[#A1A1AA]"
         >
           <span className="text-[#C8323F]">Q</span>
@@ -183,6 +201,7 @@ export default function Sidebar({
                 : item.badge
             }
             active={isActive(item.href)}
+            onSelect={setPendingHref}
           />
         ))}
       </nav>
@@ -195,8 +214,10 @@ export default function Sidebar({
           </p>
           <MotionLink
             href="/rewards"
+            prefetch={true}
             style={{ x: ctaX, y: ctaY }}
             whileTap={TAP_PRESS}
+            onClick={() => setPendingHref("/rewards")}
             onPointerMove={onCtaMove}
             onPointerLeave={onCtaLeave}
             className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#E0A82E] px-4 py-2.5 text-sm font-semibold text-[#1A1200] transition-colors hover:bg-[#F0BC45]"
