@@ -6,6 +6,8 @@ import CountUp from "@/components/CountUp";
 import Reveal from "@/components/Reveal";
 import SpotlightCard from "@/components/SpotlightCard";
 import WordReveal from "@/components/WordReveal";
+import { getNextBadge } from "@/lib/badges";
+import { getLeaderboard } from "@/lib/leaderboard-server";
 import { getSupabaseAdmin } from "@/lib/supabase/admin";
 import {
   getUserRank,
@@ -127,9 +129,14 @@ export default async function DashboardPage() {
     // Fall back to the Clerk profile if Supabase isn't configured yet
   }
 
-  const stats = await getUserStats(user.id);
+  const [stats, topPlayers] = await Promise.all([
+    getUserStats(user.id),
+    getLeaderboard(3),
+  ]);
   const rank = await getUserRank(stats.xp);
   const streak = liveStreak(stats);
+  const bestStreak = Math.max(stats.longestStreak, streak);
+  const nextBadge = getNextBadge(bestStreak);
   const accuracy = overallAccuracy(stats);
 
   const statCards: StatCard[] = [
@@ -278,7 +285,13 @@ export default async function DashboardPage() {
             <IconGem className="h-6 w-6 shrink-0 text-[#C8323F]" />
             <div className="min-w-0 flex-1">
               <p className="text-sm font-medium text-[#F4F4F5]">Next Reward</p>
-              <p className="text-xs text-[#A1A1AA]">No rewards yet</p>
+              <p className="truncate text-xs text-[#A1A1AA]">
+                {nextBadge
+                  ? `${nextBadge.title} · ${nextBadge.daysRemaining} ${
+                      nextBadge.daysRemaining === 1 ? "day" : "days"
+                    } left`
+                  : "All 5 badges unlocked!"}
+              </p>
             </div>
             <IconChevronRight className="h-5 w-5 shrink-0 text-[#A1A1AA]" />
           </Link>
@@ -406,16 +419,79 @@ export default async function DashboardPage() {
             </Link>
           </div>
 
-          <div className="flex items-center gap-3 rounded-lg border border-[#2A2A2A] bg-[#0D0D0D] px-4 py-3">
-            <span className="w-4 text-sm font-semibold text-[#A1A1AA]">0</span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#2A2A2A] text-xs font-semibold text-[#A1A1AA]">
-              &mdash;
-            </span>
-            <span className="flex-1 text-sm font-medium text-[#A1A1AA]">
-              No players yet
-            </span>
-            <span className="text-sm text-[#A1A1AA]">0 XP</span>
-          </div>
+          {topPlayers.length > 0 ? (
+            <div className="space-y-2">
+              {topPlayers.map((player) => {
+                const isMe = player.clerkUserId === user.id;
+                const isCutout = Boolean(player.avatarUrl?.startsWith("/avatars/"));
+                const initials = player.displayName
+                  .trim()
+                  .split(/\s+/)
+                  .slice(0, 2)
+                  .map((part) => part[0] ?? "")
+                  .join("")
+                  .toUpperCase();
+                return (
+                  <div
+                    key={player.clerkUserId}
+                    className={[
+                      "flex items-center gap-3 rounded-lg border px-4 py-2.5",
+                      isMe
+                        ? "border-[#8F2432] bg-[#5C111B]/20"
+                        : "border-[#2A2A2A] bg-[#0D0D0D]",
+                    ].join(" ")}
+                  >
+                    <span
+                      className={`w-5 text-sm font-bold ${
+                        player.rank === 1
+                          ? "text-[#E0A82E]"
+                          : player.rank === 2
+                            ? "text-[#D4D4D8]"
+                            : "text-[#CD7F32]"
+                      }`}
+                    >
+                      {player.rank}
+                    </span>
+                    {player.avatarUrl ? (
+                      <span className="flex h-8 w-8 shrink-0 items-end justify-center overflow-hidden rounded-full border border-[#2A2A2A] bg-[#161616]">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={player.avatarUrl}
+                          alt={player.displayName}
+                          className={
+                            isCutout
+                              ? "h-full w-full object-contain object-bottom"
+                              : "h-full w-full object-cover"
+                          }
+                        />
+                      </span>
+                    ) : (
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#2A2A2A] text-xs font-semibold text-[#F4F4F5]">
+                        {initials || "?"}
+                      </span>
+                    )}
+                    <span className="flex-1 truncate text-sm font-medium text-[#F4F4F5]">
+                      {player.displayName}
+                    </span>
+                    <span className="shrink-0 text-sm font-semibold text-[#A1A1AA]">
+                      {player.xp} XP
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="flex items-center gap-3 rounded-lg border border-[#2A2A2A] bg-[#0D0D0D] px-4 py-3">
+              <span className="w-4 text-sm font-semibold text-[#A1A1AA]">0</span>
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#2A2A2A] text-xs font-semibold text-[#A1A1AA]">
+                &mdash;
+              </span>
+              <span className="flex-1 text-sm font-medium text-[#A1A1AA]">
+                No players yet
+              </span>
+              <span className="text-sm text-[#A1A1AA]">0 XP</span>
+            </div>
+          )}
           </SpotlightCard>
         </Reveal>
       </div>
