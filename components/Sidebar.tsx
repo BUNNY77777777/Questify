@@ -124,8 +124,8 @@ function NavLink({ label, href, badge, Icon, active }: NavItem & { active: boole
         className={`relative z-10 h-[18px] w-[18px] shrink-0 ${active ? "text-[#F4F4F5]" : "text-[#8A8A90]"}`}
       />
       <span className="relative z-10">{label}</span>
-      {typeof badge === "number" ? (
-        <span className="relative z-10 ml-auto inline-flex min-w-[1.25rem] items-center justify-center rounded-full bg-[#8F2432] px-1.5 py-0.5 text-[10px] font-semibold leading-none text-[#F4F4F5]">
+      {typeof badge === "number" && badge > 0 ? (
+        <span className="relative z-10 ml-auto inline-flex min-w-[1.25rem] items-center justify-center rounded-full bg-[#C8323F] px-1.5 py-0.5 text-[10px] font-semibold leading-none text-[#F4F4F5]">
           {badge}
         </span>
       ) : null}
@@ -143,7 +143,11 @@ function NavLink({ label, href, badge, Icon, active }: NavItem & { active: boole
   );
 }
 
-export default function Sidebar() {
+export default function Sidebar({
+  comebackCount = 0,
+}: {
+  comebackCount?: number;
+}) {
   const pathname = usePathname();
   const {
     x: ctaX,
@@ -170,7 +174,16 @@ export default function Sidebar() {
 
       <nav className="flex gap-1 overflow-x-auto px-3 pb-3 md:flex-col md:gap-1.5 md:overflow-visible md:px-4 md:pb-0">
         {NAV_ITEMS.map((item) => (
-          <NavLink key={item.href} {...item} active={isActive(item.href)} />
+          <NavLink
+            key={item.href}
+            {...item}
+            badge={
+              item.href === "/comeback-quest" && comebackCount > 0
+                ? comebackCount
+                : item.badge
+            }
+            active={isActive(item.href)}
+          />
         ))}
       </nav>
 

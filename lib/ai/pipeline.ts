@@ -68,6 +68,10 @@ export interface QuizMeta {
   };
   rounds: number;
   steps: string[];
+  /** Set when this quiz was generated via Comeback Quest regeneration. */
+  regeneratedFrom?: string;
+  /** Root quiz id tying a comeback regeneration chain together. */
+  comebackRootId?: string;
 }
 
 export interface QuizPipelineResult {
@@ -482,7 +486,8 @@ async function applyTopicGate(
 export async function generateQuiz(
   rawTopic: string,
   rawCount?: unknown,
-  rawDifficulty?: unknown
+  rawDifficulty?: unknown,
+  avoidQuestions: string[] = []
 ): Promise<QuizPipelineResult> {
   const topic = (rawTopic ?? "").toString().trim().slice(0, 80) || "General Knowledge";
   const target = clampQuestionCount(rawCount ?? DEFAULT_QUESTION_COUNT);
@@ -514,8 +519,13 @@ export async function generateQuiz(
   );
 
   // 3 + 4. Draft, then reject anything outside the topic; retry with replacements.
+  // `avoidQuestions` (e.g. the questions from a previous attempt at the same
+  // topic) are pre-seeded as "already seen" so a regenerated quiz never repeats
+  // them, even if the model forgets the instruction.
   const accepted: PipelineQuestion[] = [];
-  const seenText = new Set<string>();
+  const seenText = new Set<string>(
+    avoidQuestions.map((question) => normalizeText(question))
+  );
   let usedProvider: Provider | null = null;
   let draftedTotal = 0;
   let rounds = 0;
@@ -531,7 +541,7 @@ export async function generateQuiz(
       want,
       difficulty,
       rag.context,
-      accepted.map((item) => item.question),
+      [...avoidQuestions, ...accepted.map((item) => item.question)],
       uncoveredSubtopics(scope, accepted)
     );
     if (round === 0) usedProvider = draft.provider;
@@ -581,7 +591,7 @@ export async function generateQuiz(
     );
   }
 
-  // 5. Embeddings → near-duplicate dedup + option distinctness.
+  // 5. Embeddings → near-duplicate dedup (including against avoidQuestions) + option distinctness.
   let questions = accepted;
   const blocks: { base: number; optionCount: number }[] = [];
   const embedInput: string[] = [];
@@ -592,6 +602,14 @@ export async function generateQuiz(
     blocks.push({ base, optionCount: item.options.length });
   }
 
+  // Stay within Gemini batchEmbedContents limits (<= 100 items per call).
+  const avoidEmbedBudget = Math.max(0, 95 - embedInput.length);
+  const avoidForEmbed = Array.from(
+    new Set(avoidQuestions.map((q) => q.trim()).filter(Boolean))
+  ).slice(0, Math.min(20, avoidEmbedBudget));
+  const avoidBase = embedInput.length;
+  embedInput.push(...avoidForEmbed);
+
   const vectors = await geminiEmbed(embedInput);
   // These stay index-aligned with the surviving `questions` array below, since
   // filtering reshuffles the original `accepted` indices.
@@ -599,6 +617,8 @@ export async function generateQuiz(
   let survivorDistinct: number[] = [];
 
   if (vectors && vectors.length === embedInput.length) {
+    const avoidVectors =
+      avoidForEmbed.length > 0 ? vectors.slice(avoidBase) : [];
     const keptQuestionVectors: number[][] = [];
     const survivors: PipelineQuestion[] = [];
 
@@ -609,6 +629,15 @@ export async function generateQuiz(
         block.base + 1,
         block.base + 1 + block.optionCount
       );
+
+      const maxToAvoid = avoidVectors.reduce(
+        (max, vec) => Math.max(max, cosineSimilarity(questionVector, vec)),
+        0
+      );
+      if (maxToAvoid >= DUP_THRESHOLD) {
+        duplicatesRemoved += 1;
+        return;
+      }
 
       const maxToKept = keptQuestionVectors.reduce(
         (max, vec) => Math.max(max, cosineSimilarity(questionVector, vec)),

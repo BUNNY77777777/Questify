@@ -3,6 +3,7 @@ import { auth, currentUser } from "@clerk/nextjs/server";
 import { UserButton } from "@clerk/nextjs";
 import Sidebar from "@/components/Sidebar";
 import { IconBell, IconChevronDown } from "@/components/icons";
+import { getComebackCount } from "@/lib/comeback-server";
 import { getUserStats } from "@/lib/stats-server";
 
 export default async function AppLayout({
@@ -16,7 +17,11 @@ export default async function AppLayout({
     redirect("/sign-in");
   }
 
-  const [user, stats] = await Promise.all([currentUser(), getUserStats(userId)]);
+  const [user, stats, comebackCount] = await Promise.all([
+    currentUser(),
+    getUserStats(userId),
+    getComebackCount(userId),
+  ]);
   const displayName =
     [user?.firstName, user?.lastName].filter(Boolean).join(" ") ||
     user?.username ||
@@ -25,7 +30,7 @@ export default async function AppLayout({
 
   return (
     <div className="flex min-h-screen flex-col bg-[#0D0D0D] text-[#F4F4F5] md:flex-row">
-      <Sidebar />
+      <Sidebar comebackCount={comebackCount} />
 
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="flex items-center justify-end gap-6 border-b border-[#2A2A2A] px-6 py-3">

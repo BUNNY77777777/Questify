@@ -13,6 +13,33 @@ import { DIALOGUES, pickDialogue, tierForAccuracy } from "@/lib/quiz-dialogues";
 import type { PipelineQuestion, QuizMeta } from "@/lib/ai/pipeline";
 import type { RagSource } from "@/lib/ai/rag";
 
+const DUPLICATE_SUBMIT_WINDOW_MS = 15_000;
+
+interface ExistingAttemptRow {
+  score: number;
+  total: number;
+  xp_awarded: number;
+  answers: unknown;
+  created_at: string;
+}
+
+function normalizeAnswers(input: unknown, length: number): number[] {
+  const arr = Array.isArray(input) ? input : [];
+  return Array.from({ length }, (_, index) =>
+    typeof arr[index] === "number" && Number.isFinite(arr[index])
+      ? Math.trunc(arr[index] as number)
+      : -1
+  );
+}
+
+function answersEqual(a: number[], b: number[]): boolean {
+  if (a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i += 1) {
+    if (a[i] !== b[i]) return false;
+  }
+  return true;
+}
+
 // Score a finished quiz, bank the XP, advance the streak and hand back the
 // per-question review plus the avatar's reaction line.
 export async function POST(
@@ -33,7 +60,6 @@ export async function POST(
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }
 
-  const answers = Array.isArray(body.answers) ? body.answers : [];
   const today = resolveLocalDate(body.localDate);
 
   try {
@@ -50,7 +76,7 @@ export async function POST(
         difficulty: string;
         questions: PipelineQuestion[] | null;
         sources: RagSource[] | null;
-        meta: QuizMeta | null;
+        meta: Partial<QuizMeta> | null;
       }>();
 
     if (quizError || !quiz) {
@@ -60,11 +86,86 @@ export async function POST(
 
     const questions = Array.isArray(quiz.questions) ? quiz.questions : [];
     const total = questions.length;
+    if (total === 0) {
+      return NextResponse.json(
+        { error: "Quiz has no questions to score." },
+        { status: 400 }
+      );
+    }
+
+    const submittedAnswers = normalizeAnswers(body.answers, total);
+
+    // Guard against duplicate XP/scores:
+    //  1) A regenerated comeback quiz can only be scored once per generated ID.
+    //  2) Any rapid double-submit with identical answers returns the saved run.
+    const isComebackQuiz = Boolean(
+      quiz.meta?.regeneratedFrom || quiz.meta?.comebackRootId
+    );
+    const { data: latestAttempt } = await supabase
+      .from("quiz_attempts")
+      .select("score, total, xp_awarded, answers, created_at")
+      .eq("quiz_id", quiz.id)
+      .eq("clerk_user_id", userId)
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .maybeSingle<ExistingAttemptRow>();
+
+    if (latestAttempt) {
+      const existingAnswers = normalizeAnswers(latestAttempt.answers, total);
+      const elapsedMs = Date.now() - new Date(latestAttempt.created_at).getTime();
+      const isRapidDuplicate =
+        Number.isFinite(elapsedMs) &&
+        elapsedMs >= 0 &&
+        elapsedMs <= DUPLICATE_SUBMIT_WINDOW_MS &&
+        answersEqual(existingAnswers, submittedAnswers);
+
+      if (isComebackQuiz || isRapidDuplicate) {
+        const stats = await getUserStats(userId);
+        const review = questions.map((question, index) => {
+          const yourAnswer = existingAnswers[index];
+          return {
+            index,
+            question: question.question,
+            options: question.options,
+            correctIndex: question.correctIndex,
+            explanation:
+              typeof question.explanation === "string" ? question.explanation : "",
+            yourAnswer,
+            correct: yourAnswer === question.correctIndex,
+          };
+        });
+        const reward = computeQuizReward(
+          latestAttempt.score,
+          Math.max(1, latestAttempt.total)
+        );
+        const tier = tierForAccuracy(reward.accuracy, reward.score);
+        const dialogue = pickDialogue(tier, Date.now());
+
+        return NextResponse.json({
+          score: reward.score,
+          total: reward.total,
+          accuracy: reward.accuracy,
+          xpAwarded: 0,
+          totalXp: stats.xp,
+          level: stats.level,
+          levelProgress: levelProgress(stats.xp),
+          streak: stats.streak,
+          longestStreak: stats.longestStreak,
+          perfect: reward.perfect,
+          tier,
+          dialogue,
+          dialogueLabel: DIALOGUES[tier].label,
+          meta: quiz.meta,
+          sources: quiz.sources ?? [],
+          review,
+          alreadySubmitted: true,
+        });
+      }
+    }
 
     let score = 0;
     const review = questions.map((question, index) => {
-      const yourAnswer =
-        typeof answers[index] === "number" ? (answers[index] as number) : -1;
+      const yourAnswer = submittedAnswers[index];
       const correct = yourAnswer === question.correctIndex;
       if (correct) score += 1;
       return {
@@ -72,7 +173,8 @@ export async function POST(
         question: question.question,
         options: question.options,
         correctIndex: question.correctIndex,
-        explanation: typeof question.explanation === "string" ? question.explanation : "",
+        explanation:
+          typeof question.explanation === "string" ? question.explanation : "",
         yourAnswer,
         correct,
       };
@@ -115,7 +217,7 @@ export async function POST(
       score: reward.score,
       total: reward.total,
       xp_awarded: reward.xpAwarded,
-      answers: review.map((entry) => entry.yourAnswer),
+      answers: submittedAnswers,
     });
 
     if (attemptError) {

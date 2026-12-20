@@ -15,24 +15,24 @@ import {
 } from "@/components/icons";
 import { toDateString } from "@/lib/xp";
 
-interface PlayableQuestion {
+export interface PlayableQuestion {
   question: string;
   options: string[];
 }
 
-interface SourceLink {
+export interface SourceLink {
   title: string;
   url: string;
   snippet: string;
 }
 
-interface QuizMetaInfo {
+export interface QuizMetaInfo {
   provider: string;
   grounded: boolean;
   steps: string[];
 }
 
-interface GeneratedQuiz {
+export interface GeneratedQuiz {
   id: string;
   topic: string;
   difficulty: string;
@@ -42,7 +42,7 @@ interface GeneratedQuiz {
   meta: QuizMetaInfo | null;
 }
 
-interface ReviewEntry {
+export interface ReviewEntry {
   index: number;
   question: string;
   options: string[];
@@ -52,7 +52,7 @@ interface ReviewEntry {
   correct: boolean;
 }
 
-interface SubmitResult {
+export interface SubmitResult {
   score: number;
   total: number;
   accuracy: number;
@@ -70,7 +70,7 @@ interface SubmitResult {
   review: ReviewEntry[];
 }
 
-interface RecentQuiz {
+export interface RecentQuiz {
   id: string;
   topic: string;
   difficulty: string;
@@ -108,7 +108,7 @@ const PIPELINE_STEPS = [
   "Formatting to the exact schema",
 ];
 
-type IconComponent = ComponentType<{ className?: string }>;
+export type IconComponent = ComponentType<{ className?: string }>;
 
 export default function QuizStudio({
   displayName,
@@ -514,7 +514,7 @@ function MiniStat({
   );
 }
 
-function GeneratingScreen({ topic }: { topic: string }) {
+export function GeneratingScreen({ topic }: { topic: string }) {
   return (
     <section className="rounded-xl border border-[#2A2A2A] bg-[#161616] p-8">
       <div className="flex items-center gap-3">
@@ -545,7 +545,7 @@ function GeneratingScreen({ topic }: { topic: string }) {
   );
 }
 
-function PlayingScreen({
+export function PlayingScreen({
   quiz,
   answers,
   current,
@@ -670,13 +670,15 @@ function PlayingScreen({
   );
 }
 
-function ResultsScreen({
+export function ResultsScreen({
   quiz,
   result,
   avatarUrl,
   displayName,
   onPlayAgain,
   onNewTopic,
+  primaryLabel = "New Topic",
+  secondaryLabel = "Regenerate this topic",
 }: {
   quiz: GeneratedQuiz;
   result: SubmitResult;
@@ -684,6 +686,8 @@ function ResultsScreen({
   displayName: string;
   onPlayAgain: () => void;
   onNewTopic: () => void;
+  primaryLabel?: string;
+  secondaryLabel?: string;
 }) {
   const accuracyPercent = Math.round(result.accuracy * 100);
 
@@ -745,14 +749,14 @@ function ResultsScreen({
             onClick={onPlayAgain}
             className="cursor-pointer rounded-lg bg-[#C8323F] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#7A1C28]"
           >
-            New Topic
+            {primaryLabel}
           </button>
           <button
             type="button"
             onClick={onNewTopic}
             className="cursor-pointer rounded-lg border border-[#2A2A2A] bg-[#0D0D0D] px-6 py-2.5 text-sm font-semibold text-[#F4F4F5] transition-colors hover:border-[#8F2432]"
           >
-            Regenerate this topic
+            {secondaryLabel}
           </button>
         </div>
       </section>
