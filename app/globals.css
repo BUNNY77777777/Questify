@@ -10,13 +10,29 @@
   --color-accent: #8f2432;
   --color-foreground: #f4f4f5;
   --color-muted: #a1a1aa;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Helvetica Neue", Helvetica, Arial, var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Druk Wide", "DrukWide", var(--font-unbounded), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-wordmark: "XION", var(--font-orbitron), var(--font-unbounded), sans-serif;
 }
 
-html,
-body {
-  background-color: #0d0d0d;
-  color: #f4f4f5;
+@layer base {
+  html,
+  body {
+    background-color: #0d0d0d;
+    color: #f4f4f5;
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+.font-wordmark {
+  font-family: var(--font-wordmark);
 }
 
 /* Animation 1: Smooth fade + slight upward slide (250ms ease-out) */

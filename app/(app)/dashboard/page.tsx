@@ -22,17 +22,12 @@ import {
   IconBrain,
   IconCalendar,
   IconChevronRight,
-  IconClock,
   IconFlame,
   IconGem,
   IconMedal,
-  IconPuzzle,
-  IconSparkles,
   IconStar,
-  IconTimer,
   IconTrendingUp,
   IconTrophy,
-  IconUsers,
 } from "@/components/icons";
 
 type IconComponent = ComponentType<SVGProps<SVGSVGElement>>;
@@ -43,24 +38,6 @@ interface StatCard {
   label: string;
   color: string;
 }
-
-const GAME_MODES: { Icon: IconComponent; label: string }[] = [
-  { Icon: IconBolt, label: "Quick Quiz" },
-  { Icon: IconFlame, label: "Boss Battle" },
-  { Icon: IconBrain, label: "Brain Teasers" },
-  { Icon: IconPuzzle, label: "Riddles & Puzzles" },
-  { Icon: IconTimer, label: "Speed Challenge" },
-  { Icon: IconUsers, label: "Knowledge Duel" },
-];
-
-const TOPICS = [
-  "Mathematics",
-  "Science",
-  "Technology",
-  "General Knowledge",
-  "History",
-  "Geography",
-];
 
 const STREAK_DOTS = 7;
 
@@ -298,37 +275,9 @@ export default async function DashboardPage() {
         </Reveal>
       </div>
 
-      {/* Game modes + progress */}
-      <div className="grid gap-4 lg:grid-cols-3">
-        <Reveal className="lg:col-span-2" delay={0.05}>
-          <SpotlightCard className="h-full rounded-xl border border-[#2A2A2A] bg-[#161616] p-6">
-          <div className="mb-5 flex items-center justify-between">
-            <h2 className="text-lg font-bold text-[#F4F4F5]">Game Modes</h2>
-            <Link
-              href="/quizzes"
-              className="inline-flex items-center gap-1 text-xs font-medium text-[#A1A1AA] transition-colors hover:text-[#F4F4F5]"
-            >
-              View All <IconChevronRight className="h-3.5 w-3.5" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-            {GAME_MODES.map(({ Icon, label }) => (
-              <div
-                key={label}
-                className="flex flex-col items-center gap-3 rounded-lg border border-[#2A2A2A] bg-[#0D0D0D] px-3 py-5 text-center"
-              >
-                <Icon className="h-7 w-7 text-[#C8323F]" />
-                <span className="text-xs font-medium text-[#F4F4F5]">
-                  {label}
-                </span>
-              </div>
-            ))}
-          </div>
-          </SpotlightCard>
-        </Reveal>
-
-        <Reveal delay={0.1}>
+      {/* Progress + leaderboard */}
+      <div className="grid gap-4 lg:grid-cols-2">
+        <Reveal delay={0.05}>
           <SpotlightCard className="h-full rounded-xl border border-[#2A2A2A] bg-[#161616] p-6">
           <div className="mb-5 flex items-center justify-between">
             <h2 className="text-lg font-bold text-[#F4F4F5]">Your Progress</h2>
@@ -365,39 +314,6 @@ export default async function DashboardPage() {
                 </div>
               </div>
             </div>
-          </div>
-          </SpotlightCard>
-        </Reveal>
-      </div>
-
-      {/* Topics + leaderboard */}
-      <div className="grid gap-4 lg:grid-cols-3">
-        <Reveal className="lg:col-span-2" delay={0.05}>
-          <SpotlightCard className="h-full rounded-xl border border-[#2A2A2A] bg-[#161616] p-6">
-          <div className="mb-5 flex items-center gap-2">
-            <IconSparkles className="h-4 w-4 text-[#C8323F]" />
-            <h2 className="text-lg font-bold text-[#F4F4F5]">Explore Topics</h2>
-          </div>
-
-          <div className="flex flex-wrap gap-2.5">
-            {TOPICS.map((topic, i) => (
-              <span
-                key={topic}
-                className={
-                  i === 0
-                    ? "rounded-full bg-[#C8323F] px-4 py-2 text-xs font-medium text-white"
-                    : "rounded-full border border-[#2A2A2A] bg-[#0D0D0D] px-4 py-2 text-xs font-medium text-[#C7C7CC]"
-                }
-              >
-                {topic}
-              </span>
-            ))}
-            <Link
-              href="/quizzes"
-              className="inline-flex items-center gap-1 rounded-full border border-[#2A2A2A] bg-[#0D0D0D] px-4 py-2 text-xs font-medium text-[#C7C7CC] transition-colors hover:border-[#8F2432]"
-            >
-              More <IconChevronRight className="h-3.5 w-3.5" />
-            </Link>
           </div>
           </SpotlightCard>
         </Reveal>

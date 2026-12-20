@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Orbitron, Unbounded } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
 import { dark } from "@clerk/themes";
 import MotionProvider from "@/components/MotionProvider";
@@ -10,6 +10,20 @@ import "./globals.css";
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
+});
+
+// Closest free Google Font match for XION (sharp geometric futuristic wordmark)
+const orbitron = Orbitron({
+  subsets: ["latin"],
+  weight: ["700", "800", "900"],
+  variable: "--font-orbitron",
+});
+
+// Closest free Google Font match for Druk Wide (wide heavy editorial display)
+const unbounded = Unbounded({
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800", "900"],
+  variable: "--font-unbounded",
 });
 
 export const metadata: Metadata = {
@@ -59,7 +73,10 @@ export default function RootLayout({
         },
       }}
     >
-      <html lang="en" className={`${inter.variable} dark`}>
+      <html
+        lang="en"
+        className={`${inter.variable} ${orbitron.variable} ${unbounded.variable} dark`}
+      >
         <body className="min-h-screen bg-[#0D0D0D] font-sans text-[#F4F4F5] antialiased">
           <MotionProvider>
             <QuestifyIntro />

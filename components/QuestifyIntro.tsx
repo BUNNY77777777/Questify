@@ -173,7 +173,7 @@ export default function QuestifyIntro() {
             </div>
 
             <motion.h1
-              className="relative flex text-4xl font-bold tracking-wide text-[#F4F4F5]"
+              className="font-wordmark relative flex text-4xl font-extrabold tracking-[0.16em] text-[#F4F4F5]"
               variants={wordVariants}
             >
               {LETTERS.map((letter, i) => (

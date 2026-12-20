@@ -14,7 +14,7 @@ export default async function HomePage() {
       <header className="mx-auto flex w-full max-w-5xl items-center justify-between border-b border-[#2A2A2A] px-6 py-5">
         <Link
           href="/"
-          className="text-lg font-semibold tracking-tight text-[#F4F4F5] transition-colors hover:text-[#A1A1AA]"
+          className="font-wordmark text-lg font-extrabold tracking-[0.16em] text-[#F4F4F5] transition-colors hover:text-[#A1A1AA]"
         >
           <span className="text-[#8F2432]">Q</span>
           {APP_NAME.slice(1)}
@@ -54,7 +54,7 @@ export default async function HomePage() {
 
         <WordReveal
           segments={[{ text: APP_NAME }]}
-          className="text-5xl font-bold tracking-tight text-[#F4F4F5] sm:text-6xl"
+          className="font-wordmark text-4xl font-extrabold tracking-[0.14em] text-[#F4F4F5] sm:text-6xl"
         />
 
         <p className="mt-5 max-w-xl text-base leading-relaxed text-[#A1A1AA] sm:text-lg">

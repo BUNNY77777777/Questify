@@ -10,7 +10,7 @@ export default function SignInPage() {
           href="/"
           className="text-center transition-opacity hover:opacity-90"
         >
-          <h1 className="text-3xl font-bold tracking-tight text-[#F4F4F5]">
+          <h1 className="font-wordmark text-3xl font-extrabold tracking-[0.14em] text-[#F4F4F5]">
             <span className="text-[#8F2432]">Q</span>
             {APP_NAME.slice(1)}
           </h1>

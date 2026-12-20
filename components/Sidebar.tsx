@@ -165,7 +165,7 @@ export default function Sidebar({
       <div className="flex items-center px-6 py-6">
         <Link
           href="/dashboard"
-          className="text-lg font-bold tracking-[0.22em] text-[#F4F4F5] transition-colors hover:text-[#A1A1AA]"
+          className="font-wordmark text-lg font-extrabold tracking-[0.18em] text-[#F4F4F5] transition-colors hover:text-[#A1A1AA]"
         >
           <span className="text-[#C8323F]">Q</span>
           {WORDMARK.slice(1)}
