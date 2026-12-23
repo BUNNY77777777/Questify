@@ -478,7 +478,7 @@ function CloseSection({ isSignedIn }: { isSignedIn: boolean }) {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/avatars/avatar-5.png"
+              src="/avatars/avatar-6.png"
               alt=""
               aria-hidden="true"
               className="absolute inset-0 h-full w-full object-cover"
