@@ -133,7 +133,7 @@ function FullBleedVisual({
         alt=""
         aria-hidden="true"
         className="absolute inset-0 h-full w-full object-cover opacity-55"
-        style={{ filter: "grayscale(0.1) contrast(1.05)" }}
+        style={{ filter: "grayscale(0.1) contrast(1.05)", objectPosition: "center top" }}
       />
       {/* Editorial scrim — keeps type crisp, no neon glow. */}
       <div className="absolute inset-0 bg-gradient-to-b from-[#050505]/55 via-[#050505]/25 to-[#050505]/75" />
@@ -190,7 +190,7 @@ function Stage1() {
   return (
     <section className="stage" style={{ height: "300svh" }}>
       <div className="stage-pin sticky top-0 h-[100svh] w-full overflow-hidden">
-        <FullBleedVisual src="/avatars/avatar-4.png" className="stage1-img" />
+        <FullBleedVisual src="/avatars/avatar-5.png" className="stage1-img" />
 
         <div className="relative z-10 flex h-full flex-col items-center justify-center px-6 pt-[58px] text-center">
           <p className="script-mark stage1-overline text-3xl md:text-4xl">
@@ -281,7 +281,7 @@ function Stage2() {
     <section className="stage" style={{ height: "320svh" }}>
       <div className="stage-pin sticky top-0 h-[100svh] w-full overflow-hidden bg-[#050505]">
         <div className="stage2-wipe absolute inset-0">
-          <FullBleedVisual src="/avatars/avatar-5.png" />
+          <FullBleedVisual src="/avatars/avatar-2.png" />
         </div>
 
         <h2 className="stage2-headline absolute inset-0 z-10 flex items-center justify-center px-6 text-center font-display font-medium text-[#FFFFFF]">
@@ -394,7 +394,7 @@ function Stage3() {
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/avatars/avatar-4.png"
+                src="/avatars/avatar-3.png"
                 alt=""
                 aria-hidden="true"
                 className="absolute inset-0 h-full w-full object-cover"
@@ -471,27 +471,43 @@ function CloseSection({ isSignedIn }: { isSignedIn: boolean }) {
           </span>
         </h2>
 
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <Link
-            href={primary}
-            className="inline-flex items-center justify-center bg-[#EA580C] px-7 py-3 furniture text-[#050505] transition-colors hover:bg-[#F97316]"
-          >
-            Enter Quest
-          </Link>
-          <Link
-            href="/boss-battles"
-            className="inline-flex items-center justify-center border px-7 py-3 furniture text-[#F5F5F0] transition-colors hover:border-[#EA580C] hover:text-[#EA580C]"
+        <div className="flex flex-col items-start gap-6 lg:items-end">
+          <div
+            className="stage3-frame relative aspect-[3/4] w-40 overflow-hidden border md:w-48"
             style={{ borderColor: HAIRLINE }}
           >
-            Boss Battles
-          </Link>
-          <Link
-            href="/sign-in"
-            className="inline-flex items-center justify-center border px-7 py-3 furniture text-[#F5F5F0] transition-colors hover:border-[#EA580C] hover:text-[#EA580C]"
-            style={{ borderColor: HAIRLINE }}
-          >
-            Sign In
-          </Link>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/avatars/avatar-7.png"
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 h-full w-full object-cover"
+              style={{ objectPosition: "center top" }}
+            />
+          </div>
+
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <Link
+              href={primary}
+              className="inline-flex items-center justify-center bg-[#EA580C] px-7 py-3 furniture text-[#050505] transition-colors hover:bg-[#F97316]"
+            >
+              Enter Quest
+            </Link>
+            <Link
+              href="/boss-battles"
+              className="inline-flex items-center justify-center border px-7 py-3 furniture text-[#F5F5F0] transition-colors hover:border-[#EA580C] hover:text-[#EA580C]"
+              style={{ borderColor: HAIRLINE }}
+            >
+              Boss Battles
+            </Link>
+            <Link
+              href="/sign-in"
+              className="inline-flex items-center justify-center border px-7 py-3 furniture text-[#F5F5F0] transition-colors hover:border-[#EA580C] hover:text-[#EA580C]"
+              style={{ borderColor: HAIRLINE }}
+            >
+              Sign In
+            </Link>
+          </div>
         </div>
       </div>
 
