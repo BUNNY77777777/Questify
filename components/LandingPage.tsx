@@ -190,7 +190,7 @@ function Stage1() {
   return (
     <section className="stage" style={{ height: "300svh" }}>
       <div className="stage-pin sticky top-0 h-[100svh] w-full overflow-hidden">
-        <FullBleedVisual src="/avatars/avatar-5.png" className="stage1-img" />
+        <FullBleedVisual src="/avatars/avatar-4.png" className="stage1-img" />
 
         <div className="relative z-10 flex h-full flex-col items-center justify-center px-6 pt-[58px] text-center">
           <p className="script-mark stage1-overline text-3xl md:text-4xl">
@@ -281,7 +281,7 @@ function Stage2() {
     <section className="stage" style={{ height: "320svh" }}>
       <div className="stage-pin sticky top-0 h-[100svh] w-full overflow-hidden bg-[#050505]">
         <div className="stage2-wipe absolute inset-0">
-          <FullBleedVisual src="/avatars/avatar-2.png" />
+          <FullBleedVisual src="/avatars/avatar-5.png" />
         </div>
 
         <h2 className="stage2-headline absolute inset-0 z-10 flex items-center justify-center px-6 text-center font-display font-medium text-[#FFFFFF]">
@@ -478,7 +478,7 @@ function CloseSection({ isSignedIn }: { isSignedIn: boolean }) {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/avatars/avatar-7.png"
+              src="/avatars/avatar-5.png"
               alt=""
               aria-hidden="true"
               className="absolute inset-0 h-full w-full object-cover"
