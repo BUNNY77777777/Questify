@@ -113,3 +113,132 @@
 .animate-modal-enter {
   animation: modal-enter 200ms ease-out both;
 }
+
+/* ── Landing page: three pinned scroll stages ──────────────────────────── */
+.stage {
+  --p: 0;
+  position: relative;
+}
+
+/* Stage 1 — Poster Hero */
+.stage1-img img {
+  transform: scale(calc(1.04 + var(--p) * 0.07)) translateY(calc(var(--p) * -3%));
+  transition: transform 80ms linear;
+  will-change: transform;
+}
+.stage1-overline,
+.stage1-wordmark {
+  transform: translateY(calc(var(--p) * -46px));
+  opacity: calc(1 - var(--p) * 1.25);
+  transition: transform 80ms linear, opacity 80ms linear;
+  will-change: transform, opacity;
+}
+
+/* Stage 2 — Bottom-up clip-path wipe */
+.stage2-wipe {
+  clip-path: inset(0 0 calc(100% - var(--p) * 100%) 0);
+  transition: clip-path 80ms linear;
+}
+.stage2-headline {
+  mix-blend-mode: difference;
+  font-size: clamp(2rem, 6vw, 5rem);
+  line-height: 1.05;
+  opacity: calc(1 - max(0, (var(--p) - 0.7) / 0.3));
+  transition: opacity 80ms linear;
+}
+.stage2-caption {
+  opacity: clamp(0, (var(--p) - 0.45) / 0.2, 1);
+  transition: opacity 80ms linear;
+}
+
+/* Stage 3 — Cumulative mechanics rows */
+.stage3-row {
+  opacity: 0.28;
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.stage3-row[data-row="01"] { opacity: calc(0.28 + 0.72 * clamp(0, var(--p) * 4, 1)); }
+.stage3-row[data-row="02"] { opacity: calc(0.28 + 0.72 * clamp(0, var(--p) * 4 - 1, 1)); }
+.stage3-row[data-row="03"] { opacity: calc(0.28 + 0.72 * clamp(0, var(--p) * 4 - 2, 1)); }
+.stage3-row[data-row="04"] { opacity: calc(0.28 + 0.72 * clamp(0, var(--p) * 4 - 3, 1)); }
+
+.stage3-frame img {
+  transform: scale(calc(1.08 - var(--p) * 0.08));
+  transition: transform 80ms linear;
+  will-change: transform;
+}
+
+/* Per-word reveal via IntersectionObserver */
+[data-rev] {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.4em);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+[data-rev].is-rev {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Native <details> FAQ: CSS-only +/- toggle */
+.faq-toggle {
+  display: inline-block;
+  width: 1em;
+  text-align: center;
+  color: #ea580c;
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+.faq-toggle::before {
+  content: "+";
+}
+details[open] .faq-toggle::before {
+  content: "\2212";
+}
+summary {
+  list-style: none;
+  cursor: pointer;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Accessibility: flatten scroll choreography when motion is reduced */
+@media (prefers-reduced-motion: reduce) {
+  .stage {
+    height: auto !important;
+    min-height: 100vh;
+  }
+  .stage-pin {
+    position: static !important;
+    height: auto !important;
+    min-height: 100vh;
+  }
+  .stage1-img img,
+  .stage3-frame img {
+    transform: none !important;
+  }
+  .stage1-overline,
+  .stage1-wordmark {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .stage2-wipe {
+    clip-path: none !important;
+  }
+  .stage2-headline {
+    mix-blend-mode: normal !important;
+    color: #f5f5f0 !important;
+    opacity: 1 !important;
+  }
+  .stage2-caption {
+    opacity: 1 !important;
+  }
+  .stage3-row {
+    opacity: 1 !important;
+  }
+  [data-rev] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
