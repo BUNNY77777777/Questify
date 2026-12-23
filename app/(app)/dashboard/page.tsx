@@ -4,7 +4,6 @@ import { redirect } from "next/navigation";
 import { currentUser } from "@clerk/nextjs/server";
 import CountUp from "@/components/CountUp";
 import Reveal from "@/components/Reveal";
-import SpotlightCard from "@/components/SpotlightCard";
 import WordReveal from "@/components/WordReveal";
 import { getNextBadge } from "@/lib/badges";
 import { getLeaderboard } from "@/lib/leaderboard-server";
@@ -54,7 +53,7 @@ function ProgressRing({ value }: { value: number }) {
           cy="40"
           r={radius}
           fill="none"
-          stroke="#2A2A2A"
+          stroke="rgba(245,245,240,0.14)"
           strokeWidth="8"
         />
         <circle
@@ -62,14 +61,14 @@ function ProgressRing({ value }: { value: number }) {
           cy="40"
           r={radius}
           fill="none"
-          stroke="#C8323F"
+          stroke="#EA580C"
           strokeWidth="8"
-          strokeLinecap="round"
+          strokeLinecap="butt"
           strokeDasharray={`${dash} ${circumference - dash}`}
         />
       </svg>
       <div className="absolute inset-0 flex items-center justify-center">
-        <span className="text-lg font-bold text-[#F4F4F5]">
+        <span className="text-lg font-bold tabular-nums text-[#F5F5F0]">
           <CountUp value={value} suffix="%" />
         </span>
       </div>
@@ -121,13 +120,13 @@ export default async function DashboardPage() {
       Icon: IconStar,
       value: <CountUp value={stats.level} prefix="Lv." />,
       label: "Current Level",
-      color: "#E0A82E",
+      color: "#7A7A7A",
     },
     {
       Icon: IconBolt,
       value: <CountUp value={stats.xp} />,
       label: "Total XP",
-      color: "#E0A82E",
+      color: "#7A7A7A",
     },
     {
       Icon: IconFlame,
@@ -137,13 +136,13 @@ export default async function DashboardPage() {
         </>
       ),
       label: "Streak",
-      color: "#E06A2B",
+      color: "#7A7A7A",
     },
     {
       Icon: IconMedal,
       value: rank ? <CountUp value={rank} prefix="#" /> : "—",
       label: "Your Rank",
-      color: "#E0A82E",
+      color: "#7A7A7A",
     },
   ];
 
@@ -156,27 +155,34 @@ export default async function DashboardPage() {
         <WordReveal
           segments={[
             { text: "Welcome back," },
-            { text: firstName, className: "text-[#C8323F]" },
+            { text: firstName, className: "text-[#F97316] italic" },
             { text: "!" },
           ]}
-          className="text-3xl font-bold tracking-tight text-[#F4F4F5]"
+          className="text-3xl font-bold tracking-tight text-[#F5F5F0]"
         />
-        <p className="mt-2 text-sm text-[#A1A1AA]">
+        <p className="mt-2 text-sm text-[#A3A3A3]">
           Keep learning. Keep growing. 🚀
         </p>
       </div>
 
       {/* Stats */}
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-px overflow-hidden rounded-none border border-[rgba(245,245,240,0.14)] bg-[rgba(245,245,240,0.14)] lg:grid-cols-4">
         {statCards.map(({ Icon, value, label, color }, index) => (
-          <Reveal key={label} delay={index * 0.05}>
-            <SpotlightCard className="flex h-full items-center gap-4 rounded-xl border border-[#2A2A2A] bg-[#161616] px-5 py-4">
-              <Icon className="h-7 w-7 shrink-0" style={{ color }} />
-              <div>
-                <p className="text-lg font-bold text-[#F4F4F5]">{value}</p>
-                <p className="text-xs text-[#A1A1AA]">{label}</p>
+          <Reveal key={label} delay={index * 0.05} className="bg-[#0D0D0D]">
+            <div className="flex h-full flex-col justify-between gap-5 px-5 py-5">
+              <div className="flex items-center justify-between">
+                <span className="furniture tabular-nums text-[#7A7A7A]">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <Icon className="h-4 w-4 shrink-0" style={{ color }} />
               </div>
-            </SpotlightCard>
+              <div>
+                <p className="text-2xl font-bold tabular-nums text-[#EA580C]">
+                  {value}
+                </p>
+                <p className="furniture mt-1.5 text-[#A3A3A3]">{label}</p>
+              </div>
+            </div>
           </Reveal>
         ))}
       </div>
@@ -184,58 +190,59 @@ export default async function DashboardPage() {
       {/* Daily quest + streak */}
       <div className="grid gap-4 lg:grid-cols-3">
         <Reveal className="lg:col-span-2" delay={0.05}>
-          <SpotlightCard className="relative h-full overflow-hidden rounded-xl border border-[#3A121C] bg-gradient-to-br from-[#2A0A11] via-[#1C0A0E] to-[#140A0C] p-6">
+          <div className="relative h-full overflow-hidden rounded-none border border-[rgba(245,245,240,0.14)] bg-[#0D0D0D] p-6">
             <div className="relative z-10 max-w-md">
-            <div className="flex flex-wrap items-center gap-2">
-              <IconCalendar className="h-4 w-4 text-[#C8323F]" />
-              <span className="text-sm font-medium text-[#F4F4F5]">
+            <div className="flex flex-wrap items-center gap-3">
+              <IconCalendar className="h-4 w-4 text-[#7A7A7A]" />
+              <span className="furniture text-[#F5F5F0]">
                 Today&rsquo;s Daily Quest
               </span>
-              <span className="rounded-full bg-[#1E3A24] px-2.5 py-0.5 text-xs font-medium text-[#6BD68A]">
+              <span className="rounded-none border border-[#6BD68A] px-2.5 py-0.5 furniture text-[#6BD68A]">
                 Easy
               </span>
             </div>
 
-            <h2 className="mt-4 text-2xl font-bold text-[#F4F4F5]">
+            <h2 className="mt-4 text-2xl font-bold text-[#F5F5F0]">
               Mind &amp; Logic Challenge
             </h2>
-            <p className="mt-2 text-sm text-[#C9A9AF]">
+            <p className="mt-2 text-sm text-[#A3A3A3]">
               Test your reasoning skills with an exciting quiz!
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-5">
-              <span className="inline-flex items-center gap-2 text-sm text-[#E8D6D9]">
-                <IconBarChart className="h-4 w-4" /> {stats.totalQuestions} answered
+              <span className="inline-flex items-center gap-2 text-sm tabular-nums text-[#A3A3A3]">
+                <IconBarChart className="h-4 w-4 text-[#7A7A7A]" />{" "}
+                {stats.totalQuestions} answered
               </span>
-              <span className="inline-flex items-center gap-2 text-sm text-[#E8D6D9]">
-                <IconStar className="h-4 w-4 text-[#E0A82E]" /> +{XP_PER_CORRECT} XP
+              <span className="inline-flex items-center gap-2 text-sm tabular-nums text-[#A3A3A3]">
+                <IconStar className="h-4 w-4 text-[#7A7A7A]" /> +{XP_PER_CORRECT} XP
                 per correct
               </span>
               <Link
                 href="/quizzes"
-                className="inline-flex items-center gap-2 rounded-lg bg-[#C8323F] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#7A1C28]"
+                className="inline-flex items-center gap-2 rounded-none bg-[#EA580C] px-5 py-2.5 furniture font-bold text-[#050505] transition-colors hover:bg-[#F97316]"
               >
                 Start Quest <IconChevronRight className="h-4 w-4" />
               </Link>
             </div>
           </div>
 
-          <IconBrain className="pointer-events-none absolute -right-4 top-1/2 hidden h-48 w-48 -translate-y-1/2 text-[#C8323F]/40 drop-shadow-[0_0_30px_rgba(200,50,63,0.35)] sm:block" />
-          </SpotlightCard>
+          <IconBrain className="pointer-events-none absolute -right-4 top-1/2 hidden h-48 w-48 -translate-y-1/2 text-[#EA580C]/10 sm:block" />
+          </div>
         </Reveal>
 
         <Reveal className="flex flex-col gap-4" delay={0.1}>
-          <SpotlightCard className="relative overflow-hidden rounded-xl border border-[#2A2A2A] bg-[#161616] p-5">
+          <div className="relative overflow-hidden rounded-none border border-[rgba(245,245,240,0.14)] bg-[#0D0D0D] p-5">
             <div className="flex items-center gap-2">
-              <IconFlame className="h-4 w-4 text-[#E06A2B]" />
-              <span className="text-sm font-medium text-[#F4F4F5]">
+              <IconFlame className="h-4 w-4 text-[#EA580C]" />
+              <span className="furniture text-[#F5F5F0]">
                 Your Streak
               </span>
             </div>
-            <p className="mt-4 text-3xl font-bold text-[#F4F4F5]">
+            <p className="mt-4 text-3xl font-bold tabular-nums text-[#EA580C]">
               <CountUp value={streak} /> {streak === 1 ? "Day" : "Days"}
             </p>
-            <p className="text-xs text-[#A1A1AA]">
+            <p className="text-xs text-[#A3A3A3]">
               {streak > 0 ? "Keep going!" : "Play a quiz to start a streak"}
             </p>
 
@@ -243,26 +250,26 @@ export default async function DashboardPage() {
               {Array.from({ length: STREAK_DOTS }).map((_, i) => (
                 <span
                   key={i}
-                  className={`h-2.5 w-2.5 rounded-full ${
+                  className={`h-2.5 w-2.5 rounded-none ${
                     i < Math.min(streak, STREAK_DOTS)
-                      ? "bg-[#C8323F]"
-                      : "bg-[#2A2A2A]"
+                      ? "bg-[#EA580C]"
+                      : "bg-[rgba(245,245,240,0.14)]"
                   }`}
                 />
               ))}
             </div>
 
-            <IconFlame className="pointer-events-none absolute right-4 top-5 h-16 w-16 text-[#E06A2B]/70 drop-shadow-[0_0_20px_rgba(224,106,43,0.4)]" />
-          </SpotlightCard>
+            <IconFlame className="pointer-events-none absolute right-4 top-5 h-16 w-16 text-[#EA580C]/10" />
+          </div>
 
           <Link
             href="/rewards"
-            className="flex items-center gap-3 rounded-xl border border-[#2A2A2A] bg-[#161616] px-5 py-4 transition-colors hover:border-[#8F2432]"
+            className="flex items-center gap-3 rounded-none border border-[rgba(245,245,240,0.14)] bg-[#0D0D0D] px-5 py-4 transition-colors hover:bg-[#141414]"
           >
-            <IconGem className="h-6 w-6 shrink-0 text-[#C8323F]" />
+            <IconGem className="h-6 w-6 shrink-0 text-[#EA580C]" />
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-medium text-[#F4F4F5]">Next Reward</p>
-              <p className="truncate text-xs text-[#A1A1AA]">
+              <p className="furniture text-[#F5F5F0]">Next Reward</p>
+              <p className="truncate text-xs tabular-nums text-[#A3A3A3]">
                 {nextBadge
                   ? `${nextBadge.title} · ${nextBadge.daysRemaining} ${
                       nextBadge.daysRemaining === 1 ? "day" : "days"
@@ -270,7 +277,7 @@ export default async function DashboardPage() {
                   : "All 5 badges unlocked!"}
               </p>
             </div>
-            <IconChevronRight className="h-5 w-5 shrink-0 text-[#A1A1AA]" />
+            <IconChevronRight className="h-5 w-5 shrink-0 text-[#7A7A7A]" />
           </Link>
         </Reveal>
       </div>
@@ -278,12 +285,12 @@ export default async function DashboardPage() {
       {/* Progress + leaderboard */}
       <div className="grid gap-4 lg:grid-cols-2">
         <Reveal delay={0.05}>
-          <SpotlightCard className="h-full rounded-xl border border-[#2A2A2A] bg-[#161616] p-6">
+          <div className="h-full rounded-none border border-[rgba(245,245,240,0.14)] bg-[#0D0D0D] p-6">
           <div className="mb-5 flex items-center justify-between">
-            <h2 className="text-lg font-bold text-[#F4F4F5]">Your Progress</h2>
+            <h2 className="text-lg font-bold text-[#F5F5F0]">Your Progress</h2>
             <Link
               href="/profile"
-              className="inline-flex items-center gap-1 text-xs font-medium text-[#A1A1AA] transition-colors hover:text-[#F4F4F5]"
+              className="inline-flex items-center gap-1 furniture text-[#A3A3A3] transition-colors hover:text-[#F5F5F0]"
             >
               View Details <IconChevronRight className="h-3.5 w-3.5" />
             </Link>
@@ -293,51 +300,51 @@ export default async function DashboardPage() {
             <ProgressRing value={accuracy} />
             <div className="flex-1 space-y-3">
               <div>
-                <p className="text-sm text-[#A1A1AA]">Overall Accuracy</p>
-                <p className="inline-flex items-center gap-1 text-xs font-medium text-[#6BD68A]">
+                <p className="furniture text-[#A3A3A3]">Overall Accuracy</p>
+                <p className="inline-flex items-center gap-1 text-xs font-medium tabular-nums text-[#6BD68A]">
                   <IconTrendingUp className="h-3.5 w-3.5" /> {stats.totalCorrect}/
                   {stats.totalQuestions} correct
                 </p>
               </div>
-              <div className="grid grid-cols-2 gap-3 border-t border-[#2A2A2A] pt-3">
+              <div className="grid grid-cols-2 gap-3 border-t border-[rgba(245,245,240,0.14)] pt-3">
                 <div>
-                  <p className="text-xs text-[#A1A1AA]">Quests Completed</p>
-                  <p className="text-lg font-bold text-[#F4F4F5]">
+                  <p className="furniture text-[#A3A3A3]">Quests Completed</p>
+                  <p className="text-lg font-bold tabular-nums text-[#F5F5F0]">
                     {stats.totalQuizzes}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-[#A1A1AA]">Questions Answered</p>
-                  <p className="text-lg font-bold text-[#F4F4F5]">
+                  <p className="furniture text-[#A3A3A3]">Questions Answered</p>
+                  <p className="text-lg font-bold tabular-nums text-[#F5F5F0]">
                     {stats.totalQuestions}
                   </p>
                 </div>
               </div>
             </div>
           </div>
-          </SpotlightCard>
+          </div>
         </Reveal>
 
         <Reveal delay={0.1}>
-          <SpotlightCard className="h-full rounded-xl border border-[#2A2A2A] bg-[#161616] p-6">
+          <div className="h-full rounded-none border border-[rgba(245,245,240,0.14)] bg-[#0D0D0D] p-6">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <IconTrophy className="h-4 w-4 text-[#E0A82E]" />
-              <h2 className="text-lg font-bold text-[#F4F4F5]">
+              <IconTrophy className="h-4 w-4 text-[#7A7A7A]" />
+              <h2 className="text-lg font-bold text-[#F5F5F0]">
                 Leaderboard Preview
               </h2>
             </div>
             <Link
               href="/leaderboard"
-              className="inline-flex items-center gap-1 text-xs font-medium text-[#C8323F] transition-colors hover:text-[#F4F4F5]"
+              className="inline-flex items-center gap-1 furniture text-[#A3A3A3] transition-colors hover:text-[#F5F5F0]"
             >
               View Full Leaderboard <IconChevronRight className="h-3.5 w-3.5" />
             </Link>
           </div>
 
           {topPlayers.length > 0 ? (
-            <div className="space-y-2">
-              {topPlayers.map((player) => {
+            <div className="divide-y divide-[rgba(245,245,240,0.14)] border-t border-[rgba(245,245,240,0.14)]">
+              {topPlayers.map((player, index) => {
                 const isMe = player.clerkUserId === user.id;
                 const isCutout = Boolean(player.avatarUrl?.startsWith("/avatars/"));
                 const initials = player.displayName
@@ -348,67 +355,61 @@ export default async function DashboardPage() {
                   .join("")
                   .toUpperCase();
                 return (
-                  <div
-                    key={player.clerkUserId}
-                    className={[
-                      "flex items-center gap-3 rounded-lg border px-4 py-2.5",
-                      isMe
-                        ? "border-[#8F2432] bg-[#5C111B]/20"
-                        : "border-[#2A2A2A] bg-[#0D0D0D]",
-                    ].join(" ")}
-                  >
-                    <span
-                      className={`w-5 text-sm font-bold ${
-                        player.rank === 1
-                          ? "text-[#E0A82E]"
-                          : player.rank === 2
-                            ? "text-[#D4D4D8]"
-                            : "text-[#CD7F32]"
-                      }`}
+                  <Reveal key={player.clerkUserId} delay={index * 0.05}>
+                    <div
+                      className={[
+                        "flex items-center gap-3 px-1 py-3",
+                        isMe ? "bg-[#EA580C]/10" : "",
+                      ].join(" ")}
                     >
-                      {player.rank}
-                    </span>
-                    {player.avatarUrl ? (
-                      <span className="flex h-8 w-8 shrink-0 items-end justify-center overflow-hidden rounded-full border border-[#2A2A2A] bg-[#161616]">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={player.avatarUrl}
-                          alt={player.displayName}
-                          className={
-                            isCutout
-                              ? "h-full w-full object-contain object-bottom"
-                              : "h-full w-full object-cover"
-                          }
-                        />
+                      <span className="w-6 furniture tabular-nums text-[#EA580C]">
+                        {String(player.rank).padStart(2, "0")}
                       </span>
-                    ) : (
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#2A2A2A] text-xs font-semibold text-[#F4F4F5]">
-                        {initials || "?"}
+                      {player.avatarUrl ? (
+                        <span className="flex h-8 w-8 shrink-0 items-end justify-center overflow-hidden rounded-none border border-[rgba(245,245,240,0.14)] bg-[#0D0D0D]">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={player.avatarUrl}
+                            alt={player.displayName}
+                            className={
+                              isCutout
+                                ? "h-full w-full object-contain object-bottom"
+                                : "h-full w-full object-cover"
+                            }
+                          />
+                        </span>
+                      ) : (
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-none bg-[#141414] text-xs font-semibold text-[#F5F5F0]">
+                          {initials || "?"}
+                        </span>
+                      )}
+                      <span className="flex-1 truncate text-sm font-medium text-[#F5F5F0]">
+                        {player.displayName}
                       </span>
-                    )}
-                    <span className="flex-1 truncate text-sm font-medium text-[#F4F4F5]">
-                      {player.displayName}
-                    </span>
-                    <span className="shrink-0 text-sm font-semibold text-[#A1A1AA]">
-                      {player.xp} XP
-                    </span>
-                  </div>
+                      {player.rank === 1 && (
+                        <span className="script-mark text-sm">MVP</span>
+                      )}
+                      <span className="shrink-0 text-sm font-semibold tabular-nums text-[#A3A3A3]">
+                        {player.xp} XP
+                      </span>
+                    </div>
+                  </Reveal>
                 );
               })}
             </div>
           ) : (
-            <div className="flex items-center gap-3 rounded-lg border border-[#2A2A2A] bg-[#0D0D0D] px-4 py-3">
-              <span className="w-4 text-sm font-semibold text-[#A1A1AA]">0</span>
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#2A2A2A] text-xs font-semibold text-[#A1A1AA]">
+            <div className="flex items-center gap-3 border-t border-[rgba(245,245,240,0.14)] px-1 py-3">
+              <span className="w-6 furniture tabular-nums text-[#A3A3A3]">00</span>
+              <span className="flex h-8 w-8 items-center justify-center rounded-none bg-[#141414] text-xs font-semibold text-[#A3A3A3]">
                 &mdash;
               </span>
-              <span className="flex-1 text-sm font-medium text-[#A1A1AA]">
+              <span className="flex-1 text-sm font-medium text-[#A3A3A3]">
                 No players yet
               </span>
-              <span className="text-sm text-[#A1A1AA]">0 XP</span>
+              <span className="text-sm tabular-nums text-[#A3A3A3]">0 XP</span>
             </div>
           )}
-          </SpotlightCard>
+          </div>
         </Reveal>
       </div>
     </div>

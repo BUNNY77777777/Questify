@@ -4,10 +4,11 @@ import { useRef } from "react";
 
 /**
  * Cursor-tracking spotlight. The pointer position is written to the `--mx` and
- * `--my` CSS variables and a masked radial gradient paints a crimson highlight
- * on the card's 1px border ring only. Drop-in wrapper: pass the card's own
- * classes (including its rounded-* utility) and it *becomes* the card. Set
- * `as="form"` when the card itself is a form so submit handlers still work.
+ * `--my` CSS variables and a masked radial gradient paints a soft deep-orange
+ * highlight on the card's 1px border ring only. Drop-in wrapper: pass the
+ * card's own classes (including its rounded-* utility) and it *becomes* the
+ * card. Set `as="form"` when the card itself is a form so submit handlers still
+ * work.
  */
 export default function SpotlightCard({
   children,
@@ -46,7 +47,7 @@ export default function SpotlightCard({
       style={{
         padding: "1px",
         background:
-          "radial-gradient(220px circle at var(--mx) var(--my), rgba(200,50,63,0.6), rgba(122,28,40,0.14) 45%, transparent 72%)",
+          "radial-gradient(220px circle at var(--mx) var(--my), rgba(234,88,12,0.55), rgba(249,115,22,0.12) 48%, transparent 72%)",
         WebkitMask:
           "linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)",
         WebkitMaskComposite: "xor",

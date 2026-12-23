@@ -6,7 +6,7 @@
 import type { Transition, Variants } from "framer-motion";
 
 /** One smooth cubic-bezier used for almost every entrance/reveal. */
-export const EASE_SMOOTH: [number, number, number, number] = [0.22, 1, 0.36, 1];
+export const EASE_SMOOTH: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 /** One crisp spring used for interactive/pointer feedback. */
 export const SPRING_CRISP = {

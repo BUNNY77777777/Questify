@@ -18,9 +18,9 @@ export const STREAK_BADGES: StreakBadge[] = [
     title: "30-Day Ember",
     subtitle: "Complete a full 30-day quest streak.",
     tier: "ember",
-    accent: "#C8323F",
-    border: "#8F2432",
-    surface: "#2A0A11",
+    accent: "#FB923C",
+    border: "#9A3412",
+    surface: "#431407",
   },
   {
     id: "streak-50",
@@ -59,8 +59,8 @@ export const STREAK_BADGES: StreakBadge[] = [
     subtitle: "The pinnacle badge for 300 daily quests.",
     tier: "mythic",
     accent: "#F5C451",
-    border: "#8F2432",
-    surface: "#260B12",
+    border: "#9A3412",
+    surface: "#2A1206",
   },
 ];
 

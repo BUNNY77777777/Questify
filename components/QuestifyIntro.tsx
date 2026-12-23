@@ -97,7 +97,7 @@ export default function QuestifyIntro() {
           x: Math.cos(angle) * radius,
           y: Math.sin(angle) * radius,
           size: 2 + (i % 3),
-          color: i % 2 === 0 ? "#C8323F" : "#F4F4F5",
+          color: i % 2 === 0 ? "#F97316" : "#F5F5F0",
         };
       }),
     [],
@@ -143,7 +143,7 @@ export default function QuestifyIntro() {
       <motion.div
         key="questify-intro"
         aria-hidden="true"
-        className="fixed inset-0 z-[100] flex items-center justify-center bg-[#0D0D0D]"
+        className="fixed inset-0 z-[100] flex items-center justify-center bg-[#050505]"
         variants={backdropVariants}
         initial="hidden"
         animate={phase}
@@ -173,14 +173,14 @@ export default function QuestifyIntro() {
             </div>
 
             <motion.h1
-              className="font-wordmark relative flex text-4xl font-extrabold tracking-[0.16em] text-[#F4F4F5]"
+              className="font-display relative flex text-4xl font-medium tracking-[0.16em] text-[#F5F5F0]"
               variants={wordVariants}
             >
               {LETTERS.map((letter, i) => (
                 <motion.span
                   key={i}
                   variants={letterVariants}
-                  className={i === 0 ? "text-[#C8323F]" : undefined}
+                  className={i === 0 ? "text-[#EA580C]" : undefined}
                 >
                   {letter}
                 </motion.span>
@@ -188,7 +188,7 @@ export default function QuestifyIntro() {
             </motion.h1>
 
             <motion.span
-              className="mt-4 block h-px w-48 origin-left bg-gradient-to-r from-transparent via-[#C8323F] to-transparent"
+              className="mt-4 block h-px w-48 origin-left bg-gradient-to-r from-transparent via-[#EA580C] to-transparent"
               variants={lineVariants}
             />
           </motion.div>
@@ -197,7 +197,7 @@ export default function QuestifyIntro() {
         <button
           type="button"
           onClick={() => setPhase("leaving")}
-          className="absolute right-6 bottom-6 text-xs text-[#A1A1AA] transition-colors hover:text-[#F4F4F5]"
+          className="absolute right-6 bottom-6 text-xs text-[#A3A3A3] transition-colors hover:text-[#F5F5F0]"
         >
           Skip
         </button>

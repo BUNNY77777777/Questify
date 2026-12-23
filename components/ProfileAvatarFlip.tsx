@@ -85,10 +85,10 @@ export default function ProfileAvatarFlip({
         >
           {/* Front — uploaded profile picture (or initials fallback) */}
           <div
-            className="absolute inset-0 overflow-hidden rounded-lg border border-[#2A2A2A] bg-[#161616]"
+            className="absolute inset-0 overflow-hidden rounded-none border border-[rgba(245,245,240,0.14)] bg-[#0D0D0D]"
             style={{ backfaceVisibility: "hidden" }}
           >
-            <span className="absolute top-3 left-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8F2432]">
+            <span className="furniture absolute left-4 top-3 text-[#A3A3A3]">
               Profile
             </span>
 
@@ -101,15 +101,15 @@ export default function ProfileAvatarFlip({
                 className="h-full w-full object-cover"
               />
             ) : (
-              <div className="flex h-full w-full items-center justify-center bg-[#0D0D0D]">
-                <span className="text-5xl font-bold tracking-tight text-[#F4F4F5]">
+              <div className="flex h-full w-full items-center justify-center bg-[#050505]">
+                <span className="font-display text-5xl font-bold tracking-tight text-[#F5F5F0]">
                   {initials}
                 </span>
               </div>
             )}
 
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-4 py-3">
-              <p className="truncate text-sm font-semibold text-[#F4F4F5]">
+            <div className="absolute inset-x-0 bottom-0 border-t border-[rgba(245,245,240,0.14)] bg-[#050505] px-4 py-3">
+              <p className="truncate text-sm font-semibold text-[#F5F5F0]">
                 {displayName}
               </p>
             </div>
@@ -117,13 +117,13 @@ export default function ProfileAvatarFlip({
 
           {/* Back — selected transparent TFI avatar */}
           <div
-            className="absolute inset-0 overflow-hidden rounded-lg border border-[#8F2432] bg-[#0D0D0D]"
+            className="absolute inset-0 overflow-hidden rounded-none border border-[rgba(245,245,240,0.14)] bg-[#050505]"
             style={{
               backfaceVisibility: "hidden",
               transform: "rotateY(180deg)",
             }}
           >
-            <span className="absolute top-3 left-4 z-10 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8F2432]">
+            <span className="furniture absolute left-4 top-3 z-10 text-[#A3A3A3]">
               Avatar
             </span>
 
@@ -139,15 +139,15 @@ export default function ProfileAvatarFlip({
               </div>
             ) : (
               <div className="flex h-full w-full items-center justify-center px-6 text-center">
-                <p className="text-sm text-[#A1A1AA]">
+                <p className="text-sm text-[#A3A3A3]">
                   No avatar selected yet.
                 </p>
               </div>
             )}
 
             {avatarLabel ? (
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-4 py-3">
-                <p className="truncate text-sm font-semibold text-[#F4F4F5]">
+              <div className="absolute inset-x-0 bottom-0 border-t border-[rgba(245,245,240,0.14)] bg-[#050505] px-4 py-3">
+                <p className="truncate text-sm font-semibold text-[#F5F5F0]">
                   {avatarLabel}
                 </p>
               </div>
@@ -156,7 +156,7 @@ export default function ProfileAvatarFlip({
         </div>
       </div>
 
-      <p className="text-xs text-[#A1A1AA]">
+      <p className="furniture text-[#A3A3A3]">
         Swipe left or right to flip
         {showBack ? " · avatar side" : ""}
       </p>

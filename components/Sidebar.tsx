@@ -16,13 +16,11 @@ import {
   useTransform,
 } from "framer-motion";
 import { APP_NAME } from "@/lib/config";
-import { EASE_SMOOTH, SPRING_CRISP, TAP_PRESS } from "@/lib/motion";
+import { SPRING_CRISP, TAP_PRESS } from "@/lib/motion";
 import {
   IconBarChart,
   IconCalendar,
-  IconChevronRight,
   IconClipboardCheck,
-  IconCrown,
   IconGift,
   IconHome,
   IconRefresh,
@@ -116,26 +114,26 @@ function NavLink({
         onPointerLeave();
       }}
       className={[
-        "relative flex shrink-0 items-center gap-3 rounded-lg px-3.5 py-2.5 text-sm font-medium whitespace-nowrap transition-[color,background-color,opacity] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]",
-        active
-          ? "text-[#F4F4F5]"
-          : "text-[#A1A1AA] hover:bg-[#0D0D0D] hover:text-[#F4F4F5]",
+        "relative flex shrink-0 items-center gap-3 rounded-none px-4 py-2.5 whitespace-nowrap transition-colors duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]",
+        active ? "text-[#F5F5F0]" : "text-[#A3A3A3] hover:text-[#F5F5F0]",
       ].join(" ")}
     >
       {active ? (
         <motion.span
-          layoutId="sidebar-active"
+          layoutId="sidebar-active-rail"
           transition={SPRING_CRISP}
-          className="absolute inset-0 rounded-lg bg-gradient-to-r from-[#5C111B] to-transparent will-change-transform"
+          className="absolute left-0 top-1/2 h-[18px] w-[2px] -translate-y-1/2 bg-[#EA580C] will-change-transform"
         />
       ) : null}
 
       <Icon
-        className={`relative z-10 h-[18px] w-[18px] shrink-0 transition-colors duration-150 ${active ? "text-[#F4F4F5]" : "text-[#8A8A90]"}`}
+        className={`relative z-10 h-[15px] w-[15px] shrink-0 transition-colors duration-200 ${
+          active ? "text-[#EA580C]" : "text-[#7A7A7A]"
+        }`}
       />
-      <span className="relative z-10">{label}</span>
+      <span className="furniture relative z-10">{label}</span>
       {typeof badge === "number" && badge > 0 ? (
-        <span className="relative z-10 ml-auto inline-flex min-w-[1.25rem] items-center justify-center rounded-full bg-[#C8323F] px-1.5 py-0.5 text-[10px] font-semibold leading-none text-[#F4F4F5]">
+        <span className="relative z-10 ml-auto inline-flex min-w-[1.35rem] items-center justify-center rounded-none bg-[#EA580C] px-1.5 py-[3px] text-[10px] font-bold leading-none tabular-nums text-[#050505]">
           {badge}
         </span>
       ) : null}
@@ -145,8 +143,8 @@ function NavLink({
           aria-hidden="true"
           initial={false}
           animate={{ scaleX: hovered ? 1 : 0 }}
-          transition={{ duration: 0.16, ease: EASE_SMOOTH }}
-          className="pointer-events-none absolute inset-x-3.5 bottom-1 h-px origin-left bg-[#8F2432] will-change-transform"
+          transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+          className="pointer-events-none absolute inset-y-0 left-0 w-[2px] origin-top bg-[#EA580C]/40 will-change-transform"
         />
       ) : null}
     </MotionLink>
@@ -177,20 +175,20 @@ export default function Sidebar({
   }
 
   return (
-    <aside className="flex w-full shrink-0 flex-col border-b border-[#2A2A2A] bg-[#161616] md:min-h-screen md:w-64 md:border-r md:border-b-0">
-      <div className="flex items-center px-6 py-6">
+    <aside className="flex w-full shrink-0 flex-col border-b border-[rgba(245,245,240,0.14)] bg-[#0D0D0D] md:min-h-screen md:w-64 md:border-r md:border-b-0">
+      <div className="border-b border-[rgba(245,245,240,0.14)] px-6 py-6">
         <Link
           href="/dashboard"
           prefetch={true}
           onClick={() => setPendingHref("/dashboard")}
-          className="font-wordmark text-lg font-extrabold tracking-[0.18em] text-[#F4F4F5] transition-colors hover:text-[#A1A1AA]"
+          className="font-display text-xl font-medium tracking-[0.14em] text-[#F5F5F0] transition-colors hover:text-[#A3A3A3]"
         >
-          <span className="text-[#C8323F]">Q</span>
-          {WORDMARK.slice(1)}
+          {WORDMARK}
+          <span className="text-[#EA580C]">.</span>
         </Link>
       </div>
 
-      <nav className="flex gap-1 overflow-x-auto px-3 pb-3 md:flex-col md:gap-1.5 md:overflow-visible md:px-4 md:pb-0">
+      <nav className="flex gap-1 overflow-x-auto px-3 py-3 md:flex-col md:gap-0.5 md:overflow-visible md:px-3">
         {NAV_ITEMS.map((item) => (
           <NavLink
             key={item.href}
@@ -206,26 +204,22 @@ export default function Sidebar({
         ))}
       </nav>
 
-      <div className="mt-auto hidden p-4 md:block">
-        <div className="rounded-xl border border-[#35290F] bg-[#111111] px-4 py-6 text-center">
-          <IconCrown className="mx-auto h-9 w-9 text-[#E0A82E] drop-shadow-[0_0_12px_rgba(224,168,46,0.35)]" />
-          <p className="mt-3 text-sm font-semibold leading-snug text-[#F4F4F5]">
-            Unlock exclusive rewards!
-          </p>
-          <MotionLink
-            href="/rewards"
-            prefetch={true}
-            style={{ x: ctaX, y: ctaY }}
-            whileTap={TAP_PRESS}
-            onClick={() => setPendingHref("/rewards")}
-            onPointerMove={onCtaMove}
-            onPointerLeave={onCtaLeave}
-            className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#E0A82E] px-4 py-2.5 text-sm font-semibold text-[#1A1200] transition-colors hover:bg-[#F0BC45]"
-          >
-            View Rewards
-            <IconChevronRight className="h-4 w-4" />
-          </MotionLink>
-        </div>
+      <div className="mt-auto hidden border-t border-[rgba(245,245,240,0.14)] p-4 md:block">
+        <MotionLink
+          href="/quizzes"
+          prefetch={true}
+          style={{ x: ctaX, y: ctaY }}
+          whileTap={TAP_PRESS}
+          onClick={() => setPendingHref("/quizzes")}
+          onPointerMove={onCtaMove}
+          onPointerLeave={onCtaLeave}
+          className="flex w-full items-center justify-center gap-2 rounded-none bg-[#EA580C] px-4 py-3 text-[#050505] transition-colors hover:bg-[#F97316]"
+        >
+          <span className="furniture font-bold text-[#050505]">Start Quest</span>
+          <span aria-hidden="true" className="text-[13px] leading-none">
+            &rarr;
+          </span>
+        </MotionLink>
       </div>
     </aside>
   );

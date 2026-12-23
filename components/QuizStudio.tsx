@@ -4,6 +4,7 @@ import { useState, type ComponentType } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import ResultAvatar from "@/components/ResultAvatar";
+import Reveal from "@/components/Reveal";
 import {
   IconBolt,
   IconCheck,
@@ -250,33 +251,33 @@ export default function QuizStudio({
   }
 
   return (
-    <div className="mx-auto w-full max-w-4xl space-y-6 px-6 py-8">
+    <div className="mx-auto w-full max-w-4xl space-y-8 px-6 py-10">
       {/* Header */}
-      <div className="flex flex-wrap items-start justify-between gap-4">
+      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[rgba(245,245,240,0.14)] pb-6">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8F2432]">
-            Quizzes
-          </p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-[#F4F4F5]">
+          <p className="furniture text-[#EA580C]">Quizzes</p>
+          <h1 className="mt-2 text-4xl font-bold tracking-tight text-[#F5F5F0]">
             Quest Studio
           </h1>
-          <p className="mt-1 text-sm text-[#A1A1AA]">
+          <p className="mt-2 text-sm italic text-[#A3A3A3]">
             Search any topic and QUESTIFY builds a fresh quiz for you.
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
-          <div className="rounded-lg border border-[#2A2A2A] bg-[#161616] px-4 py-2 text-center">
-            <p className="text-[10px] uppercase tracking-wide text-[#A1A1AA]">Level</p>
-            <p className="text-lg font-bold text-[#F4F4F5]">Lv.{stats.level}</p>
+        <div className="flex items-stretch divide-x divide-[rgba(245,245,240,0.14)] border border-[rgba(245,245,240,0.14)] bg-[#0D0D0D]">
+          <div className="px-4 py-2.5 text-center">
+            <p className="furniture text-[#A3A3A3]">Level</p>
+            <p className="mt-1 text-lg font-semibold tabular-nums text-[#F5F5F0]">
+              Lv.{stats.level}
+            </p>
           </div>
-          <div className="rounded-lg border border-[#2A2A2A] bg-[#161616] px-4 py-2 text-center">
-            <p className="text-[10px] uppercase tracking-wide text-[#A1A1AA]">XP</p>
-            <p className="text-lg font-bold text-[#F4F4F5]">{stats.xp}</p>
+          <div className="px-4 py-2.5 text-center">
+            <p className="furniture text-[#A3A3A3]">XP</p>
+            <p className="mt-1 text-lg font-semibold tabular-nums text-[#EA580C]">{stats.xp}</p>
           </div>
-          <div className="rounded-lg border border-[#2A2A2A] bg-[#161616] px-4 py-2 text-center">
-            <p className="text-[10px] uppercase tracking-wide text-[#A1A1AA]">Streak</p>
-            <p className="text-lg font-bold text-[#F4F4F5]">
+          <div className="px-4 py-2.5 text-center">
+            <p className="furniture text-[#A3A3A3]">Streak</p>
+            <p className="mt-1 text-lg font-semibold tabular-nums text-[#F5F5F0]">
               {stats.streak} {stats.streak === 1 ? "Day" : "Days"}
             </p>
           </div>
@@ -284,7 +285,7 @@ export default function QuizStudio({
       </div>
 
       {error ? (
-        <div className="rounded-md border border-[#8F2432] bg-[#5C111B]/25 px-4 py-3 text-sm text-[#F4F4F5]">
+        <div className="rounded-none border border-[#EA580C] bg-[#EA580C]/10 px-4 py-3 text-sm text-[#F5F5F0]">
           {error}
         </div>
       ) : null}
@@ -367,10 +368,10 @@ function IdleScreen({
 }) {
   return (
     <div className="space-y-6">
-      <section className="rounded-xl border border-[#3A121C] bg-gradient-to-br from-[#2A0A11] via-[#1C0A0E] to-[#140A0C] p-6">
+      <section className="rounded-none border border-[rgba(245,245,240,0.14)] bg-[#0D0D0D] p-6">
         <div className="flex items-center gap-2">
-          <IconSearch className="h-4 w-4 text-[#C8323F]" />
-          <span className="text-sm font-medium text-[#F4F4F5]">
+          <IconSearch className="h-4 w-4 text-[#7A7A7A]" />
+          <span className="furniture text-[#F5F5F0]">
             What do you want to be quizzed on?
           </span>
         </div>
@@ -387,11 +388,11 @@ function IdleScreen({
             value={topic}
             onChange={(event) => onTopicChange(event.target.value)}
             placeholder="e.g. The Solar System, World War II, React hooks…"
-            className="flex-1 rounded-lg border border-[#2A2A2A] bg-[#0D0D0D] px-4 py-3 text-sm text-[#F4F4F5] outline-none placeholder:text-[#777] focus:border-[#8F2432]"
+            className="flex-1 rounded-none border border-[rgba(245,245,240,0.14)] bg-[#050505] px-4 py-3 text-sm text-[#F5F5F0] outline-none placeholder:text-[#7A7A7A] focus:border-[#EA580C]"
           />
           <button
             type="submit"
-            className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#C8323F] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#7A1C28]"
+            className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-none bg-[#EA580C] px-5 py-2.5 furniture font-bold text-[#050505] transition-colors hover:bg-[#F97316]"
           >
             <IconSparkles className="h-4 w-4" /> Generate Quiz
           </button>
@@ -403,7 +404,7 @@ function IdleScreen({
               key={suggestion}
               type="button"
               onClick={() => onTopicChange(suggestion)}
-              className="cursor-pointer rounded-full border border-[#2A2A2A] bg-[#0D0D0D] px-3.5 py-1.5 text-xs font-medium text-[#C7C7CC] transition-colors hover:border-[#8F2432] hover:text-[#F4F4F5]"
+              className="cursor-pointer rounded-none border border-[rgba(245,245,240,0.14)] bg-[#050505] px-3.5 py-1.5 furniture text-[#A3A3A3] transition-colors hover:border-[#EA580C] hover:text-[#F5F5F0]"
             >
               {suggestion}
             </button>
@@ -411,12 +412,10 @@ function IdleScreen({
         </div>
       </section>
 
-      <section className="rounded-xl border border-[#2A2A2A] bg-[#161616] p-6">
+      <section className="rounded-none border border-[rgba(245,245,240,0.14)] bg-[#0D0D0D] p-6">
         <div className="grid gap-6 sm:grid-cols-2">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-[#A1A1AA]">
-              Difficulty
-            </p>
+            <p className="furniture text-[#A3A3A3]">Difficulty</p>
             <div className="mt-3 flex gap-2">
               {DIFFICULTY_OPTIONS.map((option) => (
                 <button
@@ -424,10 +423,10 @@ function IdleScreen({
                   type="button"
                   onClick={() => onDifficultyChange(option.value)}
                   className={[
-                    "flex-1 cursor-pointer rounded-lg border px-3 py-2 text-sm font-medium transition-colors",
+                    "flex-1 cursor-pointer rounded-none border px-3 py-2 text-sm font-medium transition-colors",
                     difficulty === option.value
-                      ? "border-[#8F2432] bg-[#5C111B] text-[#F4F4F5]"
-                      : "border-[#2A2A2A] bg-[#0D0D0D] text-[#A1A1AA] hover:border-[#8F2432]",
+                      ? "border-[#EA580C] bg-[#EA580C] text-[#050505]"
+                      : "border-[rgba(245,245,240,0.14)] bg-[#050505] text-[#A3A3A3] hover:border-[#EA580C] hover:text-[#F5F5F0]",
                   ].join(" ")}
                 >
                   {option.label}
@@ -437,9 +436,7 @@ function IdleScreen({
           </div>
 
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-[#A1A1AA]">
-              Questions
-            </p>
+            <p className="furniture text-[#A3A3A3]">Questions</p>
             <div className="mt-3 flex gap-2">
               {COUNT_OPTIONS.map((option) => (
                 <button
@@ -447,10 +444,10 @@ function IdleScreen({
                   type="button"
                   onClick={() => onCountChange(option)}
                   className={[
-                    "flex-1 cursor-pointer rounded-lg border px-3 py-2 text-sm font-medium transition-colors",
+                    "flex-1 cursor-pointer rounded-none border px-3 py-2 text-sm font-medium tabular-nums transition-colors",
                     count === option
-                      ? "border-[#8F2432] bg-[#5C111B] text-[#F4F4F5]"
-                      : "border-[#2A2A2A] bg-[#0D0D0D] text-[#A1A1AA] hover:border-[#8F2432]",
+                      ? "border-[#EA580C] bg-[#EA580C] text-[#050505]"
+                      : "border-[rgba(245,245,240,0.14)] bg-[#050505] text-[#A3A3A3] hover:border-[#EA580C] hover:text-[#F5F5F0]",
                   ].join(" ")}
                 >
                   {option}
@@ -468,24 +465,28 @@ function IdleScreen({
       </div>
 
       {recent.length > 0 ? (
-        <section className="rounded-xl border border-[#2A2A2A] bg-[#161616] p-6">
-          <h2 className="text-lg font-bold text-[#F4F4F5]">Recent Quests</h2>
-          <div className="mt-4 space-y-2">
-            {recent.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => onReplay(item.id)}
-                className="flex w-full cursor-pointer items-center gap-3 rounded-lg border border-[#2A2A2A] bg-[#0D0D0D] px-4 py-3 text-left transition-colors hover:border-[#8F2432]"
-              >
-                <span className="flex-1 truncate text-sm font-medium text-[#F4F4F5]">
-                  {item.topic}
-                </span>
-                <span className="rounded-full bg-[#2A2A2A] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#C7C7CC]">
-                  {item.difficulty}
-                </span>
-                <IconChevronRight className="h-4 w-4 shrink-0 text-[#A1A1AA]" />
-              </button>
+        <section className="rounded-none border border-[rgba(245,245,240,0.14)] bg-[#0D0D0D] p-6">
+          <h2 className="text-lg font-bold text-[#F5F5F0]">Recent Quests</h2>
+          <div className="mt-4 divide-y divide-[rgba(245,245,240,0.14)] border-t border-[rgba(245,245,240,0.14)]">
+            {recent.map((item, index) => (
+              <Reveal key={item.id} delay={index * 0.05}>
+                <button
+                  type="button"
+                  onClick={() => onReplay(item.id)}
+                  className="group flex w-full cursor-pointer items-center gap-3 py-3 text-left transition-colors hover:bg-[#141414]"
+                >
+                  <span className="furniture shrink-0 tabular-nums text-[#EA580C]">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="flex-1 truncate text-sm italic font-medium text-[#F5F5F0]">
+                    {item.topic}
+                  </span>
+                  <span className="rounded-none border border-[rgba(245,245,240,0.14)] px-2 py-0.5 furniture text-[#A3A3A3]">
+                    {item.difficulty}
+                  </span>
+                  <IconChevronRight className="h-4 w-4 shrink-0 text-[#7A7A7A] transition-colors group-hover:text-[#EA580C]" />
+                </button>
+              </Reveal>
             ))}
           </div>
         </section>
@@ -504,11 +505,11 @@ function MiniStat({
   value: string;
 }) {
   return (
-    <div className="flex items-center gap-3 rounded-xl border border-[#2A2A2A] bg-[#161616] px-5 py-4">
-      <Icon className="h-6 w-6 shrink-0 text-[#C8323F]" />
+    <div className="flex items-center gap-3 rounded-none border border-[rgba(245,245,240,0.14)] bg-[#0D0D0D] px-5 py-4">
+      <Icon className="h-6 w-6 shrink-0 text-[#7A7A7A]" />
       <div>
-        <p className="text-lg font-bold text-[#F4F4F5]">{value}</p>
-        <p className="text-xs text-[#A1A1AA]">{label}</p>
+        <p className="text-lg font-semibold tabular-nums text-[#F5F5F0]">{value}</p>
+        <p className="furniture text-[#A3A3A3]">{label}</p>
       </div>
     </div>
   );
@@ -516,27 +517,27 @@ function MiniStat({
 
 export function GeneratingScreen({ topic }: { topic: string }) {
   return (
-    <section className="rounded-xl border border-[#2A2A2A] bg-[#161616] p-8">
+    <section className="rounded-none border border-[rgba(245,245,240,0.14)] bg-[#0D0D0D] p-8">
       <div className="flex items-center gap-3">
-        <span className="h-5 w-5 animate-spin rounded-full border-2 border-[#2A2A2A] border-t-[#C8323F]" />
+        <span className="h-5 w-5 animate-spin rounded-none border-2 border-[rgba(245,245,240,0.14)] border-t-[#EA580C]" />
         <div>
-          <h2 className="text-lg font-bold text-[#F4F4F5]">
+          <h2 className="text-lg font-bold text-[#F5F5F0]">
             Building your quiz on &ldquo;{topic}&rdquo;
           </h2>
-          <p className="text-sm text-[#A1A1AA]">
+          <p className="text-sm text-[#A3A3A3]">
             Running the full AI pipeline — this can take a few seconds.
           </p>
         </div>
       </div>
 
-      <ul className="mt-6 space-y-3">
+      <ul className="mt-6 divide-y divide-[rgba(245,245,240,0.14)] border-t border-[rgba(245,245,240,0.14)]">
         {PIPELINE_STEPS.map((step, index) => (
           <li
             key={step}
-            className="flex animate-pulse items-center gap-3 text-sm text-[#C7C7CC]"
+            className="flex animate-pulse items-center gap-3 py-2.5 text-sm text-[#A3A3A3]"
             style={{ animationDelay: `${index * 0.18}s` }}
           >
-            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#C8323F]" />
+            <span className="h-1.5 w-1.5 shrink-0 rounded-none bg-[#EA580C]" />
             {step}
           </li>
         ))}
@@ -573,26 +574,26 @@ export function PlayingScreen({
   const progress = ((current + 1) / quiz.questions.length) * 100;
 
   return (
-    <section className="rounded-xl border border-[#2A2A2A] bg-[#161616] p-6">
-      <div className="flex items-center justify-between text-xs text-[#A1A1AA]">
-        <span className="font-medium text-[#C7C7CC]">
-          {quiz.topic}
-          <span className="ml-2 rounded-full bg-[#2A2A2A] px-2 py-0.5 text-[10px] uppercase tracking-wide">
+    <section className="rounded-none border border-[rgba(245,245,240,0.14)] bg-[#0D0D0D] p-6">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="flex items-center gap-2 text-sm font-medium text-[#F5F5F0]">
+          <span className="font-display">{quiz.topic}</span>
+          <span className="rounded-none border border-[rgba(245,245,240,0.14)] px-2 py-0.5 furniture text-[#A3A3A3]">
             {quiz.difficulty}
           </span>
         </span>
-        <span>
+        <span className="furniture tabular-nums text-[#A3A3A3]">
           Question {current + 1} of {quiz.questions.length}
         </span>
       </div>
-      <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#2A2A2A]">
+      <div className="mt-3 h-0.5 w-full overflow-hidden bg-[#141414]">
         <div
-          className="h-full rounded-full bg-[#C8323F] transition-all"
+          className="h-full bg-[#EA580C] transition-all"
           style={{ width: `${progress}%` }}
         />
       </div>
 
-      <h2 className="mt-6 text-xl font-bold text-[#F4F4F5]">{question.question}</h2>
+      <h2 className="mt-6 text-xl font-bold text-[#F5F5F0]">{question.question}</h2>
 
       <div className="mt-6 space-y-3">
         {question.options.map((option, index) => {
@@ -603,18 +604,18 @@ export function PlayingScreen({
               type="button"
               onClick={() => onSelect(index)}
               className={[
-                "flex w-full cursor-pointer items-center gap-3 rounded-lg border px-4 py-3.5 text-left text-sm transition-colors",
+                "flex w-full cursor-pointer items-center gap-3 rounded-none border px-4 py-3.5 text-left text-sm transition-colors",
                 selected
-                  ? "border-[#8F2432] bg-[#5C111B] text-[#F4F4F5]"
-                  : "border-[#2A2A2A] bg-[#0D0D0D] text-[#C7C7CC] hover:border-[#8F2432]",
+                  ? "border-l-2 border-[#EA580C] bg-[#141414] text-[#F5F5F0]"
+                  : "border-[rgba(245,245,240,0.14)] bg-[#050505] text-[#A3A3A3] hover:bg-[#141414] hover:text-[#F5F5F0]",
               ].join(" ")}
             >
               <span
                 className={[
-                  "flex h-7 w-7 shrink-0 items-center justify-center rounded-md border text-xs font-semibold",
+                  "flex h-7 w-7 shrink-0 items-center justify-center rounded-none border text-xs font-semibold tabular-nums",
                   selected
-                    ? "border-[#8F2432] bg-[#0D0D0D] text-[#F4F4F5]"
-                    : "border-[#2A2A2A] text-[#A1A1AA]",
+                    ? "border-[#EA580C] bg-[#EA580C] text-[#050505]"
+                    : "border-[rgba(245,245,240,0.14)] text-[#7A7A7A]",
                 ].join(" ")}
               >
                 {String.fromCharCode(65 + index)}
@@ -630,12 +631,12 @@ export function PlayingScreen({
           type="button"
           onClick={() => onNavigate(current - 1)}
           disabled={current === 0}
-          className="cursor-pointer rounded-md border border-[#2A2A2A] bg-[#0D0D0D] px-5 py-2.5 text-sm font-medium text-[#F4F4F5] transition-colors hover:border-[#8F2432] disabled:cursor-not-allowed disabled:opacity-40"
+          className="cursor-pointer rounded-none border border-[rgba(245,245,240,0.14)] bg-[#050505] px-5 py-2.5 text-sm font-medium text-[#F5F5F0] transition-colors hover:border-[#EA580C] hover:bg-[#141414] hover:text-[#EA580C] disabled:cursor-not-allowed disabled:opacity-40"
         >
           Previous
         </button>
 
-        <span className="text-xs text-[#A1A1AA]">
+        <span className="furniture tabular-nums text-[#A3A3A3]">
           {answeredCount}/{quiz.questions.length} answered
         </span>
 
@@ -644,7 +645,7 @@ export function PlayingScreen({
             type="button"
             onClick={onSubmit}
             disabled={!allAnswered || isBusy}
-            className="cursor-pointer rounded-md bg-[#5C111B] px-6 py-2.5 text-sm font-semibold text-[#F4F4F5] transition-colors hover:bg-[#7A1C28] disabled:cursor-not-allowed disabled:opacity-60"
+            className="cursor-pointer rounded-none bg-[#EA580C] px-5 py-2.5 furniture font-bold text-[#050505] transition-colors hover:bg-[#F97316] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isBusy ? "Submitting…" : "Finish & See Result"}
           </button>
@@ -652,7 +653,7 @@ export function PlayingScreen({
           <button
             type="button"
             onClick={() => onNavigate(current + 1)}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-[#5C111B] px-6 py-2.5 text-sm font-semibold text-[#F4F4F5] transition-colors hover:bg-[#7A1C28]"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-none bg-[#EA580C] px-5 py-2.5 furniture font-bold text-[#050505] transition-colors hover:bg-[#F97316]"
           >
             Next <IconChevronRight className="h-4 w-4" />
           </button>
@@ -662,7 +663,7 @@ export function PlayingScreen({
       <button
         type="button"
         onClick={onQuit}
-        className="mt-6 cursor-pointer text-xs text-[#A1A1AA] underline-offset-4 transition-colors hover:text-[#F4F4F5] hover:underline"
+        className="mt-6 cursor-pointer furniture text-[#A3A3A3] underline-offset-4 transition-colors hover:text-[#EA580C] hover:underline"
       >
         Quit and pick another topic
       </button>
@@ -700,14 +701,12 @@ export function ResultsScreen({
         label={result.dialogueLabel}
       />
 
-      <section className="rounded-xl border border-[#3A121C] bg-gradient-to-br from-[#2A0A11] via-[#1C0A0E] to-[#140A0C] p-8 text-center">
-        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#C8323F]">
-          {quiz.topic}
-        </p>
-        <h2 className="mt-3 text-4xl font-bold text-[#F4F4F5]">
-          {result.score} <span className="text-[#A1A1AA]">/ {result.total}</span>
+      <section className="rounded-none border border-[rgba(245,245,240,0.14)] bg-[#0D0D0D] p-8 text-center">
+        <p className="furniture text-[#EA580C]">{quiz.topic}</p>
+        <h2 className="mt-3 text-4xl font-bold tabular-nums text-[#EA580C]">
+          {result.score} <span className="text-[#A3A3A3]">/ {result.total}</span>
         </h2>
-        <p className="mt-1 text-sm text-[#C9A9AF]">{accuracyPercent}% correct</p>
+        <p className="mt-1 text-sm text-[#A3A3A3]">{accuracyPercent}% correct</p>
 
         <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
           <ResultStat
@@ -729,15 +728,15 @@ export function ResultsScreen({
         </div>
 
         <div className="mx-auto mt-6 max-w-sm">
-          <div className="flex items-center justify-between text-xs text-[#A1A1AA]">
+          <div className="flex items-center justify-between furniture text-[#A3A3A3]">
             <span>Level {result.level}</span>
-            <span>
+            <span className="tabular-nums">
               {result.levelProgress.intoLevel}/{result.levelProgress.needed} XP
             </span>
           </div>
-          <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[#2A2A2A]">
+          <div className="mt-2 h-0.5 w-full overflow-hidden bg-[#141414]">
             <div
-              className="h-full rounded-full bg-[#C8323F] transition-all"
+              className="h-full bg-[#EA580C] transition-all"
               style={{ width: `${result.levelProgress.percent}%` }}
             />
           </div>
@@ -747,30 +746,30 @@ export function ResultsScreen({
           <button
             type="button"
             onClick={onPlayAgain}
-            className="cursor-pointer rounded-lg bg-[#C8323F] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#7A1C28]"
+            className="cursor-pointer rounded-none bg-[#EA580C] px-5 py-2.5 furniture font-bold text-[#050505] transition-colors hover:bg-[#F97316]"
           >
             {primaryLabel}
           </button>
           <button
             type="button"
             onClick={onNewTopic}
-            className="cursor-pointer rounded-lg border border-[#2A2A2A] bg-[#0D0D0D] px-6 py-2.5 text-sm font-semibold text-[#F4F4F5] transition-colors hover:border-[#8F2432]"
+            className="cursor-pointer rounded-none border border-[rgba(245,245,240,0.14)] bg-[#050505] px-5 py-2.5 furniture font-semibold text-[#F5F5F0] transition-colors hover:border-[#EA580C] hover:bg-[#141414] hover:text-[#EA580C]"
           >
             {secondaryLabel}
           </button>
         </div>
       </section>
 
-      <section className="rounded-xl border border-[#2A2A2A] bg-[#161616] p-6">
-        <h3 className="text-lg font-bold text-[#F4F4F5]">Review</h3>
-        <div className="mt-4 space-y-4">
-          {result.review.map((entry) => (
-            <div
-              key={entry.index}
-              className="rounded-lg border border-[#2A2A2A] bg-[#0D0D0D] p-4"
-            >
-              <p className="text-sm font-medium text-[#F4F4F5]">
-                {entry.index + 1}. {entry.question}
+      <section className="rounded-none border border-[rgba(245,245,240,0.14)] bg-[#0D0D0D] p-6">
+        <h3 className="text-lg font-bold text-[#F5F5F0]">Review</h3>
+        <div className="mt-4 divide-y divide-[rgba(245,245,240,0.14)] border-t border-[rgba(245,245,240,0.14)]">
+          {result.review.map((entry, entryIndex) => (
+            <Reveal key={entry.index} delay={entryIndex * 0.05} className="py-4">
+              <p className="text-sm font-medium text-[#F5F5F0]">
+                <span className="furniture tabular-nums text-[#EA580C]">
+                  {String(entry.index + 1).padStart(2, "0")}
+                </span>{" "}
+                {entry.question}
               </p>
               <div className="mt-3 space-y-1.5">
                 {entry.options.map((option, optionIndex) => {
@@ -780,12 +779,12 @@ export function ResultsScreen({
                     <div
                       key={optionIndex}
                       className={[
-                        "flex items-center gap-2 rounded-md border px-3 py-2 text-sm",
+                        "flex items-center gap-2 rounded-none border px-3 py-2 text-sm",
                         isCorrect
                           ? "border-[#1E3A24] bg-[#1E3A24]/50 text-[#6BD68A]"
                           : isYours
-                            ? "border-[#8F2432] bg-[#5C111B]/25 text-[#F4F4F5]"
-                            : "border-[#2A2A2A] text-[#A1A1AA]",
+                            ? "border-[#7F1D1D] bg-[#7F1D1D]/40 text-[#F87171]"
+                            : "border-[rgba(245,245,240,0.14)] text-[#A3A3A3]",
                       ].join(" ")}
                     >
                       <span>{option}</span>
@@ -793,39 +792,37 @@ export function ResultsScreen({
                         <IconCheck className="ml-auto h-4 w-4 shrink-0" />
                       ) : null}
                       {isYours && !isCorrect ? (
-                        <span className="ml-auto shrink-0 text-[10px] uppercase tracking-wide">
-                          Your pick
-                        </span>
+                        <span className="ml-auto shrink-0 furniture">Your pick</span>
                       ) : null}
                     </div>
                   );
                 })}
               </div>
               {entry.explanation ? (
-                <p className="mt-3 text-xs leading-relaxed text-[#A1A1AA]">
-                  <span className="font-semibold text-[#C7C7CC]">Why: </span>
+                <p className="mt-3 text-xs italic leading-relaxed text-[#A3A3A3]">
+                  <span className="font-semibold not-italic text-[#F5F5F0]">Why: </span>
                   {entry.explanation}
                 </p>
               ) : null}
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>
 
       {result.sources.length > 0 ? (
-        <section className="rounded-xl border border-[#2A2A2A] bg-[#161616] p-6">
-          <h3 className="text-lg font-bold text-[#F4F4F5]">Sources</h3>
-          <p className="mt-1 text-xs text-[#A1A1AA]">
+        <section className="rounded-none border border-[rgba(245,245,240,0.14)] bg-[#0D0D0D] p-6">
+          <h3 className="text-lg font-bold text-[#F5F5F0]">Sources</h3>
+          <p className="mt-1 text-xs text-[#A3A3A3]">
             Questions were grounded in these references.
           </p>
-          <ul className="mt-4 space-y-2">
+          <ul className="mt-4 divide-y divide-[rgba(245,245,240,0.14)] border-t border-[rgba(245,245,240,0.14)]">
             {result.sources.map((source) => (
-              <li key={source.url}>
+              <li key={source.url} className="py-2.5">
                 <a
                   href={source.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm text-[#C8323F] underline-offset-4 hover:underline"
+                  className="text-sm text-[#F5F5F0] underline-offset-4 transition-colors hover:text-[#EA580C] hover:underline"
                 >
                   {source.title}
                 </a>
@@ -838,7 +835,7 @@ export function ResultsScreen({
       <div className="flex justify-center">
         <Link
           href="/dashboard"
-          className="inline-flex items-center gap-2 rounded-md bg-[#5C111B] px-6 py-3 text-sm font-semibold text-[#F4F4F5] transition-colors hover:bg-[#7A1C28]"
+          className="inline-flex items-center gap-2 rounded-none bg-[#EA580C] px-5 py-2.5 furniture font-bold text-[#050505] transition-colors hover:bg-[#F97316]"
         >
           Back to Dashboard <IconChevronRight className="h-4 w-4" />
         </Link>
@@ -857,10 +854,10 @@ function ResultStat({
   label: string;
 }) {
   return (
-    <div className="rounded-lg border border-[#2A2A2A] bg-[#0D0D0D] px-4 py-3">
-      <Icon className="mx-auto h-5 w-5 text-[#C8323F]" />
-      <p className="mt-2 text-sm font-bold text-[#F4F4F5]">{value}</p>
-      <p className="text-[10px] uppercase tracking-wide text-[#A1A1AA]">{label}</p>
+    <div className="rounded-none border border-[rgba(245,245,240,0.14)] bg-[#050505] px-4 py-3">
+      <Icon className="mx-auto h-5 w-5 text-[#7A7A7A]" />
+      <p className="mt-2 text-sm font-bold tabular-nums text-[#F5F5F0]">{value}</p>
+      <p className="furniture text-[#A3A3A3]">{label}</p>
     </div>
   );
 }

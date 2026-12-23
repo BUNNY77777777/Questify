@@ -75,7 +75,7 @@ function TopicChip({ label }: { label: string }) {
     <motion.li
       whileHover={{ scale: 1.03 }}
       transition={SPRING_CRISP}
-      className="shrink-0 cursor-pointer whitespace-nowrap rounded-full border border-[#2A2A2A] bg-[#161616] px-4 py-2 text-sm text-[#F4F4F5] transition-colors duration-200 hover:border-[#7A1C28]"
+      className="shrink-0 cursor-pointer whitespace-nowrap rounded-full border border-[#262626] bg-[#121212] px-4 py-2 text-sm text-[#FAFAFA] transition-colors duration-200 hover:border-[#F97316]"
     >
       {label}
     </motion.li>
@@ -145,19 +145,19 @@ export default function TopicMarquee({ className, rows }: TopicMarqueeProps) {
         ))}
       </div>
 
-      {/* Edge fades blending the rows into the #0D0D0D page background. */}
+      {/* Edge fades blending the rows into the #050505 page background. */}
       <div
         className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 sm:w-28"
         style={{
           backgroundImage:
-            "linear-gradient(to right, #0D0D0D, rgba(13, 13, 13, 0))",
+            "linear-gradient(to right, #050505, rgba(13, 13, 13, 0))",
         }}
       />
       <div
         className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 sm:w-28"
         style={{
           backgroundImage:
-            "linear-gradient(to left, #0D0D0D, rgba(13, 13, 13, 0))",
+            "linear-gradient(to left, #050505, rgba(13, 13, 13, 0))",
         }}
       />
     </div>

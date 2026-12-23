@@ -10,6 +10,7 @@ import {
   type GeneratedQuiz,
   type SubmitResult,
 } from "@/components/QuizStudio";
+import Reveal from "@/components/Reveal";
 import {
   IconCheck,
   IconChevronRight,
@@ -141,86 +142,89 @@ export default function ComebackQuest({
   const passPercent = Math.round(passThreshold * 100);
 
   return (
-    <div className="mx-auto w-full max-w-4xl space-y-6 px-6 py-8">
-      <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8F2432]">
-          Comeback Quest
-        </p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-[#F4F4F5]">
+    <div className="mx-auto w-full max-w-4xl space-y-8 px-6 py-10">
+      <div className="border-b border-[rgba(245,245,240,0.14)] pb-6">
+        <div className="flex items-baseline gap-2">
+          <span className="script-mark text-lg leading-none">Comeback</span>
+          <span className="furniture text-[#A3A3A3]">Quest</span>
+        </div>
+        <h1 className="mt-2 text-4xl font-bold tracking-tight text-[#F5F5F0]">
           Retake the ones you missed
         </h1>
-        <p className="mt-1 text-sm text-[#A1A1AA]">
+        <p className="mt-2 text-sm italic text-[#A3A3A3]">
           Quizzes below {passPercent}% appear here. Regenerate one to get a fresh
           set of questions on the same topic — never the same questions twice.
         </p>
       </div>
 
       {error ? (
-        <div className="rounded-md border border-[#8F2432] bg-[#5C111B]/25 px-4 py-3 text-sm text-[#F4F4F5]">
+        <div className="rounded-none border border-[#EA580C] bg-[#EA580C]/10 px-4 py-3 text-sm text-[#F5F5F0]">
           {error}
         </div>
       ) : null}
 
       {phase === "list" ? (
         items.length > 0 ? (
-          <div className="space-y-3">
-            {items.map((item) => {
+          <div className="divide-y divide-[rgba(245,245,240,0.14)] border-y border-[rgba(245,245,240,0.14)]">
+            {items.map((item, index) => {
               const percent = Math.round((item.bestScore / item.bestTotal) * 100);
               return (
-                <section
-                  key={item.rootQuizId}
-                  className="flex flex-wrap items-center gap-4 rounded-xl border border-[#2A2A2A] bg-[#161616] p-5"
-                >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[#3A121C] bg-[#2A0A11]">
-                    <IconRefresh className="h-5 w-5 text-[#C8323F]" />
-                  </span>
+                <Reveal key={item.rootQuizId} delay={index * 0.05}>
+                  <section className="flex flex-wrap items-center gap-4 py-5">
+                    <span className="furniture shrink-0 tabular-nums text-[#EA580C]">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-none border border-[rgba(245,245,240,0.14)]">
+                      <IconRefresh className="h-4 w-4 text-[#7A7A7A]" />
+                    </span>
 
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2">
-                      <h2 className="truncate text-sm font-semibold text-[#F4F4F5]">
-                        {item.topic}
-                      </h2>
-                      <span className="rounded-full bg-[#2A2A2A] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#C7C7CC]">
-                        {item.difficulty}
-                      </span>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-2">
+                        <h2 className="truncate text-sm font-semibold italic text-[#F5F5F0]">
+                          {item.topic}
+                        </h2>
+                        <span className="rounded-none border border-[rgba(245,245,240,0.14)] px-2 py-0.5 furniture text-[#A3A3A3]">
+                          {item.difficulty}
+                        </span>
+                      </div>
+                      <p className="mt-1 text-xs text-[#A3A3A3]">
+                        Best score{" "}
+                        <span className="font-semibold tabular-nums text-[#EA580C]">
+                          {item.bestScore}/{item.bestTotal}
+                        </span>{" "}
+                        ({percent}%) ·{" "}
+                        {item.attempts === 1 ? "1 attempt" : `${item.attempts} attempts`}
+                      </p>
                     </div>
-                    <p className="mt-1 text-xs text-[#A1A1AA]">
-                      Best score{" "}
-                      <span className="font-semibold text-[#C8323F]">
-                        {item.bestScore}/{item.bestTotal}
-                      </span>{" "}
-                      ({percent}%) ·{" "}
-                      {item.attempts === 1 ? "1 attempt" : `${item.attempts} attempts`}
-                    </p>
-                  </div>
 
-                  <button
-                    type="button"
-                    disabled={isBusy}
-                    onClick={() =>
-                      regenerate(item.id, item.topic, item.previousQuestions)
-                    }
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[#5C111B] px-5 py-2.5 text-sm font-semibold text-[#F4F4F5] transition-colors hover:bg-[#7A1C28] disabled:cursor-not-allowed disabled:opacity-60"
-                  >
-                    <IconSparkles className="h-4 w-4" /> Regenerate Quiz
-                  </button>
-                </section>
+                    <button
+                      type="button"
+                      disabled={isBusy}
+                      onClick={() =>
+                        regenerate(item.id, item.topic, item.previousQuestions)
+                      }
+                      className="inline-flex cursor-pointer items-center gap-2 rounded-none bg-[#EA580C] px-5 py-2.5 furniture font-bold text-[#050505] transition-colors hover:bg-[#F97316] disabled:cursor-not-allowed disabled:opacity-60"
+                    >
+                      <IconSparkles className="h-4 w-4" /> Regenerate Quiz
+                    </button>
+                  </section>
+                </Reveal>
               );
             })}
           </div>
         ) : (
-          <section className="rounded-xl border border-[#2A2A2A] bg-[#161616] p-8 text-center">
-            <IconFlame className="mx-auto h-8 w-8 text-[#C8323F]" />
-            <h2 className="mt-3 text-lg font-bold text-[#F4F4F5]">
+          <section className="rounded-none border border-[rgba(245,245,240,0.14)] bg-[#0D0D0D] p-8 text-center">
+            <IconFlame className="mx-auto h-8 w-8 text-[#7A7A7A]" />
+            <h2 className="mt-3 text-lg font-bold text-[#F5F5F0]">
               No comeback quests right now
             </h2>
-            <p className="mx-auto mt-1 max-w-md text-sm text-[#A1A1AA]">
+            <p className="mx-auto mt-1 max-w-md text-sm text-[#A3A3A3]">
               You&apos;ll see a quiz here whenever a run falls below {passPercent}%,
               so you can regenerate it and try again.
             </p>
             <Link
               href="/quizzes"
-              className="mt-5 inline-flex items-center gap-2 rounded-md bg-[#5C111B] px-6 py-3 text-sm font-semibold text-[#F4F4F5] transition-colors hover:bg-[#7A1C28]"
+              className="mt-5 inline-flex items-center gap-2 rounded-none bg-[#EA580C] px-5 py-2.5 furniture font-bold text-[#050505] transition-colors hover:bg-[#F97316]"
             >
               Go to Quest Studio <IconChevronRight className="h-4 w-4" />
             </Link>
@@ -252,7 +256,7 @@ export default function ComebackQuest({
       {phase === "results" && quiz && result ? (
         <div className="space-y-4">
           {passedComeback ? (
-            <div className="flex items-center gap-3 rounded-lg border border-[#1E3A24] bg-[#1E3A24]/40 px-4 py-3 text-sm text-[#6BD68A]">
+            <div className="flex items-center gap-3 rounded-none border border-[#1E3A24] bg-[#1E3A24]/40 px-4 py-3 text-sm text-[#6BD68A]">
               <IconCheck className="h-5 w-5 shrink-0" />
               <span>
                 Comeback complete! This quest has been cleared from your Comeback
@@ -260,7 +264,7 @@ export default function ComebackQuest({
               </span>
             </div>
           ) : (
-            <div className="rounded-lg border border-[#8F2432] bg-[#5C111B]/25 px-4 py-3 text-sm text-[#F4F4F5]">
+            <div className="rounded-none border border-[#EA580C] bg-[#EA580C]/10 px-4 py-3 text-sm text-[#F5F5F0]">
               Score {passPercent}% or higher to clear this comeback quest. Regenerate
               again for a fresh set of questions.
             </div>

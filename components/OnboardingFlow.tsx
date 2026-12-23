@@ -228,41 +228,68 @@ export default function OnboardingFlow({
   return (
     <div className="space-y-8">
       {/* Step progress header */}
-      <div className="flex flex-col gap-4 border-b border-[#2A2A2A] pb-6 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8F2432]">
-            Step {step} of 2
-          </p>
-          <h1 className="mt-1.5 text-3xl font-bold tracking-tight text-[#F4F4F5]">
-            {step === 1 ? "Tell us about yourself" : "Choose your avatar"}
-          </h1>
+      <div className="border-b border-[rgba(245,245,240,0.14)] pb-6">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="furniture tabular-nums text-[#EA580C]">
+              Step {String(step).padStart(2, "0")} / 02
+            </p>
+            <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#F5F5F0] sm:text-4xl">
+              {step === 1 ? "Tell us about yourself" : "Choose your avatar"}
+            </h1>
+            <span className="script-mark mt-3 inline-block text-2xl leading-none">
+              {step === 1 ? "let's begin" : "pick your look"}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setStep(1)}
+              className={[
+                "flex cursor-pointer items-center gap-2 border-l-2 px-3.5 py-2 furniture transition-colors",
+                step === 1
+                  ? "border-l-[#EA580C] bg-[#141414] text-[#F5F5F0]"
+                  : "border-l-transparent bg-[#0D0D0D] text-[#A3A3A3] hover:bg-[#141414] hover:text-[#F5F5F0]",
+              ].join(" ")}
+            >
+              <span
+                className={
+                  step === 1 ? "tabular-nums text-[#EA580C]" : "tabular-nums"
+                }
+              >
+                01
+              </span>
+              Profile
+            </button>
+            <button
+              type="button"
+              onClick={() => setStep(2)}
+              className={[
+                "flex cursor-pointer items-center gap-2 border-l-2 px-3.5 py-2 furniture transition-colors",
+                step === 2
+                  ? "border-l-[#EA580C] bg-[#141414] text-[#F5F5F0]"
+                  : "border-l-transparent bg-[#0D0D0D] text-[#A3A3A3] hover:bg-[#141414] hover:text-[#F5F5F0]",
+              ].join(" ")}
+            >
+              <span
+                className={
+                  step === 2 ? "tabular-nums text-[#EA580C]" : "tabular-nums"
+                }
+              >
+                02
+              </span>
+              Avatars
+            </button>
+          </div>
         </div>
 
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setStep(1)}
-            className={[
-              "cursor-pointer rounded-md px-3.5 py-1.5 text-xs font-semibold transition-colors",
-              step === 1
-                ? "bg-[#5C111B] text-[#F4F4F5]"
-                : "border border-[#2A2A2A] bg-[#161616] text-[#A1A1AA] hover:border-[#8F2432] hover:text-[#F4F4F5]",
-            ].join(" ")}
-          >
-            1. Profile
-          </button>
-          <button
-            type="button"
-            onClick={() => setStep(2)}
-            className={[
-              "cursor-pointer rounded-md px-3.5 py-1.5 text-xs font-semibold transition-colors",
-              step === 2
-                ? "bg-[#5C111B] text-[#F4F4F5]"
-                : "border border-[#2A2A2A] bg-[#161616] text-[#A1A1AA] hover:border-[#8F2432] hover:text-[#F4F4F5]",
-            ].join(" ")}
-          >
-            2. Avatars
-          </button>
+        {/* Thin orange progress rail across steps */}
+        <div className="mt-5 h-px w-full bg-[rgba(245,245,240,0.14)]">
+          <div
+            className="h-px bg-[#EA580C] transition-all duration-300 ease-out"
+            style={{ width: step === 1 ? "50%" : "100%" }}
+          />
         </div>
       </div>
 
@@ -270,16 +297,16 @@ export default function OnboardingFlow({
         <form
           key="step-1"
           onSubmit={handleStepOneSubmit}
-          className="animate-step-enter rounded-md border border-[#2A2A2A] bg-[#161616] p-6 sm:p-8"
+          className="animate-step-enter rounded-none border border-[rgba(245,245,240,0.14)] bg-[#0D0D0D] p-6 sm:p-8"
         >
           {error ? (
-            <div className="mb-6 rounded-md border border-[#8F2432] bg-[#5C111B]/25 px-4 py-3 text-sm text-[#F4F4F5]">
+            <div className="mb-6 rounded-none border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-300">
               {error}
             </div>
           ) : null}
 
-          <div className="mb-8 flex flex-col gap-5 border-b border-[#2A2A2A] pb-8 sm:flex-row sm:items-center">
-            <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#2A2A2A] bg-[#0D0D0D]">
+          <div className="mb-8 flex flex-col gap-5 border-b border-[rgba(245,245,240,0.14)] pb-8 sm:flex-row sm:items-center">
+            <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-none border border-[rgba(245,245,240,0.14)] bg-[#050505]">
               {profilePictureUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -288,25 +315,23 @@ export default function OnboardingFlow({
                   className="h-full w-full object-cover"
                 />
               ) : (
-                <span className="text-lg font-semibold text-[#A1A1AA]">
+                <span className="font-display text-xl text-[#7A7A7A]">
                   {pictureInitials}
                 </span>
               )}
             </div>
 
             <div className="space-y-2">
-              <span className="block text-sm font-medium text-[#F4F4F5]">
+              <span className="furniture block text-[#A3A3A3]">
                 Profile Picture{" "}
-                <span className="text-xs font-normal text-[#A1A1AA]">
-                  (optional)
-                </span>
+                <span className="text-[#7A7A7A]">(optional)</span>
               </span>
 
               <div className="flex flex-wrap items-center gap-3">
                 <label
                   htmlFor="onboarding-picture"
                   className={[
-                    "rounded-md border border-[#2A2A2A] bg-[#0D0D0D] px-4 py-2 text-sm font-medium text-[#F4F4F5] transition-colors hover:border-[#8F2432]",
+                    "rounded-none border border-[rgba(245,245,240,0.14)] bg-[#050505] px-4 py-2 furniture text-[#F5F5F0] transition-colors hover:bg-[#141414]",
                     isUploadingPicture
                       ? "cursor-not-allowed opacity-60"
                       : "cursor-pointer",
@@ -326,14 +351,14 @@ export default function OnboardingFlow({
                   disabled={isUploadingPicture}
                   onChange={handleProfilePictureChange}
                 />
-                <span className="text-xs text-[#A1A1AA]">
+                <span className="text-xs text-[#A3A3A3]">
                   JPG, PNG, WebP or GIF up to 15 MB (large photos are optimized
                   automatically).
                 </span>
               </div>
 
               {pictureError ? (
-                <p className="text-xs text-[#8F2432]">{pictureError}</p>
+                <p className="text-xs text-red-300">{pictureError}</p>
               ) : null}
             </div>
           </div>
@@ -342,7 +367,7 @@ export default function OnboardingFlow({
             <div className="space-y-1.5">
               <label
                 htmlFor="onboarding-name"
-                className="block text-sm font-medium text-[#F4F4F5]"
+                className="furniture block text-[#A3A3A3]"
               >
                 Full Name
               </label>
@@ -353,14 +378,14 @@ export default function OnboardingFlow({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Your name"
-                className="w-full rounded-md border border-[#2A2A2A] bg-[#0D0D0D] px-4 py-2.5 text-sm text-[#F4F4F5] placeholder-[#666666] focus:border-[#8F2432] focus:outline-none"
+                className="w-full rounded-none border border-[rgba(245,245,240,0.14)] bg-[#050505] px-4 py-2.5 text-sm text-[#F5F5F0] placeholder-[#7A7A7A] focus:border-[#EA580C] focus:outline-none"
               />
             </div>
 
             <div className="space-y-1.5">
               <label
                 htmlFor="onboarding-email"
-                className="block text-sm font-medium text-[#F4F4F5]"
+                className="furniture block text-[#A3A3A3]"
               >
                 Email
               </label>
@@ -371,14 +396,14 @@ export default function OnboardingFlow({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full rounded-md border border-[#2A2A2A] bg-[#0D0D0D] px-4 py-2.5 text-sm text-[#F4F4F5] placeholder-[#666666] focus:border-[#8F2432] focus:outline-none"
+                className="w-full rounded-none border border-[rgba(245,245,240,0.14)] bg-[#050505] px-4 py-2.5 text-sm text-[#F5F5F0] placeholder-[#7A7A7A] focus:border-[#EA580C] focus:outline-none"
               />
             </div>
 
             <div className="space-y-1.5">
               <label
                 htmlFor="onboarding-age"
-                className="block text-sm font-medium text-[#F4F4F5]"
+                className="furniture block text-[#A3A3A3]"
               >
                 Age
               </label>
@@ -391,12 +416,12 @@ export default function OnboardingFlow({
                 value={age}
                 onChange={(e) => setAge(e.target.value)}
                 placeholder="e.g. 21"
-                className="w-full rounded-md border border-[#2A2A2A] bg-[#0D0D0D] px-4 py-2.5 text-sm text-[#F4F4F5] placeholder-[#666666] focus:border-[#8F2432] focus:outline-none"
+                className="w-full rounded-none border border-[rgba(245,245,240,0.14)] bg-[#050505] px-4 py-2.5 text-sm text-[#F5F5F0] placeholder-[#7A7A7A] focus:border-[#EA580C] focus:outline-none"
               />
             </div>
 
             <div className="space-y-1.5">
-              <span className="block text-sm font-medium text-[#F4F4F5]">
+              <span className="furniture block text-[#A3A3A3]">
                 Profession
               </span>
               <div className="grid grid-cols-3 gap-2">
@@ -408,10 +433,10 @@ export default function OnboardingFlow({
                       type="button"
                       onClick={() => setProfession(item)}
                       className={[
-                        "cursor-pointer rounded-md border px-3 py-2.5 text-sm font-medium transition-colors",
+                        "cursor-pointer rounded-none border px-3 py-2.5 text-sm font-medium transition-colors",
                         active
-                          ? "border-[#8F2432] bg-[#5C111B] text-[#F4F4F5]"
-                          : "border-[#2A2A2A] bg-[#0D0D0D] text-[#A1A1AA] hover:border-[#8F2432] hover:text-[#F4F4F5]",
+                          ? "border-[#EA580C] bg-[#141414] text-[#F5F5F0]"
+                          : "border-[rgba(245,245,240,0.14)] bg-[#050505] text-[#A3A3A3] hover:bg-[#141414] hover:text-[#F5F5F0]",
                       ].join(" ")}
                     >
                       {item}
@@ -424,12 +449,10 @@ export default function OnboardingFlow({
             <div className="space-y-1.5 sm:col-span-2">
               <label
                 htmlFor="onboarding-branch"
-                className="block text-sm font-medium text-[#F4F4F5]"
+                className="furniture block text-[#A3A3A3]"
               >
                 Branch / Field{" "}
-                <span className="text-xs font-normal text-[#A1A1AA]">
-                  (optional)
-                </span>
+                <span className="text-[#7A7A7A]">(optional)</span>
               </label>
               <input
                 id="onboarding-branch"
@@ -437,14 +460,14 @@ export default function OnboardingFlow({
                 value={branch}
                 onChange={(e) => setBranch(e.target.value)}
                 placeholder="e.g. Computer Science, ECE, Product Design"
-                className="w-full rounded-md border border-[#2A2A2A] bg-[#0D0D0D] px-4 py-2.5 text-sm text-[#F4F4F5] placeholder-[#666666] focus:border-[#8F2432] focus:outline-none"
+                className="w-full rounded-none border border-[rgba(245,245,240,0.14)] bg-[#050505] px-4 py-2.5 text-sm text-[#F5F5F0] placeholder-[#7A7A7A] focus:border-[#EA580C] focus:outline-none"
               />
             </div>
 
             <div className="space-y-1.5 sm:col-span-2">
               <label
                 htmlFor="onboarding-interests"
-                className="block text-sm font-medium text-[#F4F4F5]"
+                className="furniture block text-[#A3A3A3]"
               >
                 What are your interests / topics you want to learn?
               </label>
@@ -454,7 +477,7 @@ export default function OnboardingFlow({
                 value={interests}
                 onChange={(e) => setInterests(e.target.value)}
                 placeholder="e.g. Machine learning, system design, Indian history, React, finance..."
-                className="w-full resize-y rounded-md border border-[#2A2A2A] bg-[#0D0D0D] px-4 py-2.5 text-sm text-[#F4F4F5] placeholder-[#666666] focus:border-[#8F2432] focus:outline-none"
+                className="w-full resize-y rounded-none border border-[rgba(245,245,240,0.14)] bg-[#050505] px-4 py-2.5 text-sm text-[#F5F5F0] placeholder-[#7A7A7A] focus:border-[#EA580C] focus:outline-none"
               />
             </div>
           </div>
@@ -462,14 +485,14 @@ export default function OnboardingFlow({
           <div className="mt-8 flex flex-col-reverse items-center justify-between gap-4 sm:flex-row">
             <Link
               href="/dashboard"
-              className="text-sm text-[#A1A1AA] transition-colors hover:text-[#F4F4F5]"
+              className="text-sm text-[#A3A3A3] transition-colors hover:text-[#F5F5F0]"
             >
               Back to Dashboard
             </Link>
             <button
               type="submit"
               disabled={isSaving}
-              className="w-full cursor-pointer rounded-md bg-[#5C111B] px-7 py-3 text-sm font-semibold text-[#F4F4F5] transition-colors hover:bg-[#7A1C28] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+              className="w-full cursor-pointer rounded-none bg-[#EA580C] px-5 py-2.5 furniture font-bold text-[#050505] transition-colors hover:bg-[#F97316] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
             >
               {isSaving ? "Saving…" : "Save & Choose Avatar"}
             </button>
@@ -478,28 +501,28 @@ export default function OnboardingFlow({
       ) : (
         <div
           key="step-2"
-          className="animate-step-enter space-y-6 rounded-md border border-[#2A2A2A] bg-[#161616] p-6 sm:p-8"
+          className="animate-step-enter space-y-6 rounded-none border border-[rgba(245,245,240,0.14)] bg-[#0D0D0D] p-6 sm:p-8"
         >
           <AvatarSelector
             initialStatus={initialAvatarStatus}
             onConfirmed={(next) => setSelectedAvatarId(next.selectedAvatarId)}
           />
 
-          <div className="flex flex-col-reverse items-center justify-between gap-4 border-t border-[#2A2A2A] pt-6 sm:flex-row">
+          <div className="flex flex-col-reverse items-center justify-between gap-4 border-t border-[rgba(245,245,240,0.14)] pt-6 sm:flex-row">
             <button
               type="button"
               onClick={() => setStep(1)}
-              className="cursor-pointer rounded-md border border-[#2A2A2A] bg-[#0D0D0D] px-5 py-2.5 text-sm font-medium text-[#F4F4F5] transition-colors hover:border-[#8F2432]"
+              className="cursor-pointer rounded-none border border-[rgba(245,245,240,0.14)] bg-[#050505] px-5 py-2.5 furniture text-[#F5F5F0] transition-colors hover:bg-[#141414]"
             >
               Back to Profile
             </button>
             <Link
               href="/dashboard"
               className={[
-                "w-full rounded-md px-7 py-2.5 text-center text-sm font-semibold transition-colors sm:w-auto",
+                "w-full rounded-none px-5 py-2.5 text-center furniture transition-colors sm:w-auto",
                 selectedAvatarId
-                  ? "bg-[#5C111B] text-[#F4F4F5] hover:bg-[#7A1C28]"
-                  : "border border-[#2A2A2A] bg-[#0D0D0D] text-[#A1A1AA] hover:border-[#8F2432] hover:text-[#F4F4F5]",
+                  ? "bg-[#EA580C] font-bold text-[#050505] hover:bg-[#F97316]"
+                  : "border border-[rgba(245,245,240,0.14)] bg-[#050505] text-[#A3A3A3] hover:bg-[#141414] hover:text-[#F5F5F0]",
               ].join(" ")}
             >
               {selectedAvatarId ? "Go to Dashboard" : "Skip for now"}

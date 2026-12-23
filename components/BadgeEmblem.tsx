@@ -29,35 +29,25 @@ export default function BadgeEmblem({
 
   const boxSize =
     size === "sm"
-      ? "h-10 w-10 rounded-lg"
+      ? "h-10 w-10"
       : size === "lg"
-        ? "h-16 w-16 rounded-xl"
-        : "h-12 w-12 rounded-xl";
+        ? "h-16 w-16"
+        : "h-12 w-12";
 
   const iconSize =
     size === "sm" ? "h-5 w-5" : size === "lg" ? "h-8 w-8" : "h-6 w-6";
 
   return (
     <span
-      style={
-        unlocked
-          ? {
-              backgroundColor: badge.surface,
-              borderColor: badge.border,
-              color: badge.accent,
-            }
-          : undefined
-      }
       className={[
-        "inline-flex shrink-0 items-center justify-center border",
+        "inline-flex shrink-0 items-center justify-center rounded-none border",
         boxSize,
         unlocked
-          ? ""
-          : "border-[#2A2A2A] bg-[#0D0D0D] text-[#52525B]",
+          ? "border-[#EA580C] bg-[#0D0D0D] text-[#EA580C]"
+          : "border-[rgba(245,245,240,0.14)] bg-[#050505] text-[#A3A3A3]",
       ].join(" ")}
     >
       <Icon className={iconSize} />
     </span>
   );
 }
-

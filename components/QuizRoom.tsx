@@ -73,7 +73,7 @@ function AvatarBubble({
   const dimension = size === "lg" ? "h-20 w-20" : "h-12 w-12";
   return (
     <div
-      className={`flex ${dimension} shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#2A2A2A] bg-[#0D0D0D]`}
+      className={`flex ${dimension} shrink-0 items-center justify-center overflow-hidden rounded-none border border-[rgba(245,245,240,0.14)] bg-[#050505]`}
     >
       {avatarUrl ? (
         // eslint-disable-next-line @next/next/no-img-element
@@ -83,7 +83,7 @@ function AvatarBubble({
           className="h-full w-full object-contain"
         />
       ) : (
-        <span className="text-sm font-semibold text-[#A1A1AA]">
+        <span className="font-display text-sm font-semibold text-[#A3A3A3]">
           {getInitials(name)}
         </span>
       )}
@@ -236,11 +236,11 @@ export default function QuizRoom({ code }: { code: string }) {
 
   if (loadError && !snapshot) {
     return (
-      <div className="rounded-xl border border-[#8F2432] bg-[#161616] p-8 text-center">
-        <p className="text-sm text-[#F4F4F5]">{loadError}</p>
+      <div className="rounded-none border border-[#EA580C] bg-[#0D0D0D] p-8 text-center">
+        <p className="text-sm text-[#F5F5F0]">{loadError}</p>
         <Link
           href="/boss-battles"
-          className="mt-5 inline-flex items-center gap-2 rounded-md bg-[#5C111B] px-5 py-2.5 text-sm font-semibold text-[#F4F4F5] transition-colors hover:bg-[#7A1C28]"
+          className="mt-5 inline-flex items-center gap-2 rounded-none bg-[#EA580C] px-5 py-2.5 furniture font-bold text-[#050505] transition-colors hover:bg-[#F97316]"
         >
           Back to Lobby <IconChevronRight className="h-4 w-4" />
         </Link>
@@ -250,7 +250,7 @@ export default function QuizRoom({ code }: { code: string }) {
 
   if (!snapshot) {
     return (
-      <div className="rounded-xl border border-[#2A2A2A] bg-[#161616] p-10 text-center text-sm text-[#A1A1AA]">
+      <div className="rounded-none border border-[rgba(245,245,240,0.14)] bg-[#0D0D0D] p-10 text-center text-sm text-[#A3A3A3]">
         Loading room…
       </div>
     );
@@ -261,30 +261,30 @@ export default function QuizRoom({ code }: { code: string }) {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#2A2A2A] bg-[#161616] px-6 py-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-none border border-[rgba(245,245,240,0.14)] bg-[#0D0D0D] px-6 py-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8F2432]">
+          <p className="furniture text-[#EA580C]">
             {room.status === "waiting"
               ? "Waiting Room"
               : room.status === "active"
                 ? "Boss Battle"
                 : "Results"}
           </p>
-          <h1 className="mt-1 text-xl font-bold text-[#F4F4F5]">{room.topic}</h1>
+          <h1 className="mt-1 text-xl font-bold text-[#F5F5F0]">{room.topic}</h1>
         </div>
         <div className="flex items-center gap-3">
-          <div className="rounded-md border border-[#2A2A2A] bg-[#0D0D0D] px-4 py-2 text-center">
-            <p className="text-[10px] uppercase tracking-[0.2em] text-[#A1A1AA]">
+          <div className="rounded-none border border-[rgba(245,245,240,0.14)] bg-[#050505] px-4 py-2 text-center">
+            <p className="furniture text-[#7A7A7A]">
               Room Code
             </p>
-            <p className="text-lg font-bold tracking-[0.3em] text-[#F4F4F5]">
+            <p className="font-display text-lg font-bold tracking-[0.3em] text-[#F5F5F0] tabular-nums">
               {room.code}
             </p>
           </div>
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-[#2A2A2A] bg-[#0D0D0D] px-3.5 py-2.5 text-xs font-medium text-[#F4F4F5] transition-colors hover:border-[#8F2432]"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-none border border-[rgba(245,245,240,0.14)] bg-[#050505] px-3.5 py-2.5 furniture text-[#F5F5F0] transition-colors hover:border-[#EA580C] hover:bg-[#141414]"
           >
             {copied ? (
               <>
@@ -300,7 +300,7 @@ export default function QuizRoom({ code }: { code: string }) {
       </div>
 
       {actionError ? (
-        <div className="rounded-md border border-[#8F2432] bg-[#5C111B]/25 px-4 py-3 text-sm text-[#F4F4F5]">
+        <div className="rounded-none border border-[#EA580C] bg-[#EA580C]/15 px-4 py-3 text-sm text-[#F5F5F0]">
           {actionError}
         </div>
       ) : null}
@@ -392,32 +392,32 @@ function WaitingRoom({
   }, [players.length, reduced]);
 
   return (
-    <section className="rounded-xl border border-[#2A2A2A] bg-[#161616] p-6">
+    <section className="rounded-none border border-[rgba(245,245,240,0.14)] bg-[#0D0D0D] p-6">
       <div className="flex items-center gap-2">
-        <IconUsers className="h-5 w-5 text-[#C8323F]" />
-        <h2 className="text-lg font-bold text-[#F4F4F5]">
+        <IconUsers className="h-5 w-5 text-[#7A7A7A]" />
+        <h2 className="text-lg font-bold text-[#F5F5F0] tabular-nums">
           Players ({shownCount}/{MAX_PLAYERS})
         </h2>
       </div>
 
-      <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="mt-5 divide-y divide-[rgba(245,245,240,0.14)] border-y border-[rgba(245,245,240,0.14)]">
         {players.map((player) => (
           <div
             key={player.displayName + player.avatarUrl}
-            className="flex flex-col items-center gap-2 rounded-lg border border-[#2A2A2A] bg-[#0D0D0D] px-3 py-5 text-center"
+            className="flex items-center gap-3 py-3"
           >
             <AvatarBubble name={player.displayName} avatarUrl={player.avatarUrl} />
-            <p className="max-w-full truncate text-sm font-medium text-[#F4F4F5]">
+            <p className="min-w-0 flex-1 truncate text-sm font-medium text-[#F5F5F0]">
               {player.displayName}
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-1.5">
+            <div className="flex flex-wrap items-center justify-end gap-1.5">
               {player.isHost ? (
-                <span className="rounded-full border border-[#8F2432] bg-[#5C111B] px-2 py-0.5 text-[10px] font-semibold text-[#F4F4F5]">
+                <span className="rounded-none border border-[#EA580C] px-2 py-0.5 furniture text-[#EA580C]">
                   Host
                 </span>
               ) : null}
               {player.isYou ? (
-                <span className="rounded-full bg-[#2A2A2A] px-2 py-0.5 text-[10px] font-semibold text-[#F4F4F5]">
+                <span className="rounded-none border border-[rgba(245,245,240,0.14)] px-2 py-0.5 furniture text-[#A3A3A3]">
                   You
                 </span>
               ) : null}
@@ -428,17 +428,17 @@ function WaitingRoom({
         {Array.from({ length: emptySlots }).map((_, index) => (
           <div
             key={`empty-${index}`}
-            className="flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-[#2A2A2A] bg-[#0D0D0D]/50 px-3 py-5 text-center"
+            className="flex items-center gap-3 py-3"
           >
-            <div className="flex h-12 w-12 items-center justify-center rounded-full border border-dashed border-[#2A2A2A] text-[#555555]">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-none border border-dashed border-[rgba(245,245,240,0.14)] font-display text-[#555555]">
               ?
             </div>
-            <p className="text-xs text-[#555555]">Waiting…</p>
+            <p className="furniture text-[#555555]">Waiting…</p>
           </div>
         ))}
       </div>
 
-      <p className="mt-5 text-sm text-[#A1A1AA]">
+      <p className="mt-5 text-sm text-[#A3A3A3]">
         Share the room code above. The game starts once {MIN_PLAYERS}&ndash;
         {MAX_PLAYERS} players are in.
       </p>
@@ -449,7 +449,7 @@ function WaitingRoom({
             type="button"
             onClick={onJoin}
             disabled={isJoining || players.length >= MAX_PLAYERS}
-            className="w-full cursor-pointer rounded-md bg-[#5C111B] px-6 py-3 text-sm font-semibold text-[#F4F4F5] transition-colors hover:bg-[#7A1C28] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+            className="w-full cursor-pointer rounded-none bg-[#EA580C] px-5 py-2.5 furniture font-bold text-[#050505] transition-colors hover:bg-[#F97316] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
           >
             {isJoining ? "Joining…" : "Join this room"}
           </button>
@@ -458,7 +458,7 @@ function WaitingRoom({
             type="button"
             onClick={onStart}
             disabled={isStarting || players.length < MIN_PLAYERS}
-            className="w-full cursor-pointer rounded-md bg-[#5C111B] px-6 py-3 text-sm font-semibold text-[#F4F4F5] transition-colors hover:bg-[#7A1C28] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+            className="w-full cursor-pointer rounded-none bg-[#EA580C] px-5 py-2.5 furniture font-bold text-[#050505] transition-colors hover:bg-[#F97316] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
           >
             {isStarting
               ? "Starting…"
@@ -467,7 +467,7 @@ function WaitingRoom({
                 : "Start Game"}
           </button>
         ) : (
-          <p className="text-sm text-[#A1A1AA]">
+          <p className="text-sm text-[#A3A3A3]">
             Waiting for the host to start the game…
           </p>
         )}
@@ -514,18 +514,18 @@ function ActiveQuiz({
   const progress = ((current + 1) / questions.length) * 100;
 
   return (
-    <section className="rounded-xl border border-[#2A2A2A] bg-[#161616] p-6">
-      <div className="flex items-center justify-between text-xs text-[#A1A1AA]">
-        <span>
+    <section className="rounded-none border border-[rgba(245,245,240,0.14)] bg-[#0D0D0D] p-6">
+      <div className="flex items-center justify-between furniture text-[#A3A3A3]">
+        <span className="tabular-nums">
           Question {current + 1} of {questions.length}
         </span>
-        <span>
+        <span className="tabular-nums">
           {answeredCount}/{questions.length} answered
         </span>
       </div>
-      <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#2A2A2A]">
+      <div className="mt-2 h-1.5 w-full overflow-hidden rounded-none bg-[#141414]">
         <motion.div
-          className="h-full rounded-full bg-[#C8323F]"
+          className="h-full rounded-none bg-[#EA580C]"
           style={{ transformOrigin: "left" }}
           initial={{ scaleX: 0 }}
           animate={{ scaleX: progress / 100 }}
@@ -548,7 +548,7 @@ function ActiveQuiz({
             transition: { duration: DUR.base, ease: EASE_SMOOTH },
           }}
         >
-          <h2 className="mt-6 text-xl font-bold text-[#F4F4F5]">
+          <h2 className="mt-6 text-xl font-bold text-[#F5F5F0]">
             {question.question}
           </h2>
 
@@ -561,18 +561,18 @@ function ActiveQuiz({
                   type="button"
                   onClick={() => onSelect(index)}
                   className={[
-                    "flex w-full cursor-pointer items-center gap-3 rounded-lg border px-4 py-3.5 text-left text-sm transition-colors",
+                    "flex w-full cursor-pointer items-center gap-3 rounded-none border px-4 py-3.5 text-left text-sm transition-colors",
                     selected
-                      ? "border-[#8F2432] bg-[#5C111B] text-[#F4F4F5]"
-                      : "border-[#2A2A2A] bg-[#0D0D0D] text-[#C7C7CC] hover:border-[#8F2432]",
+                      ? "border-[#EA580C] bg-[#EA580C] text-[#050505]"
+                      : "border-[rgba(245,245,240,0.14)] bg-[#050505] text-[#F5F5F0] hover:border-[#EA580C]",
                   ].join(" ")}
                 >
                   <span
                     className={[
-                      "flex h-7 w-7 shrink-0 items-center justify-center rounded-md border text-xs font-semibold",
+                      "flex h-7 w-7 shrink-0 items-center justify-center rounded-none border furniture",
                       selected
-                        ? "border-[#8F2432] bg-[#0D0D0D] text-[#F4F4F5]"
-                        : "border-[#2A2A2A] text-[#A1A1AA]",
+                        ? "border-[#050505] bg-[#050505] text-[#F5F5F0]"
+                        : "border-[rgba(245,245,240,0.14)] text-[#A3A3A3]",
                     ].join(" ")}
                   >
                     {String.fromCharCode(65 + index)}
@@ -590,7 +590,7 @@ function ActiveQuiz({
           type="button"
           onClick={() => onNavigate(current - 1)}
           disabled={current === 0}
-          className="cursor-pointer rounded-md border border-[#2A2A2A] bg-[#0D0D0D] px-5 py-2.5 text-sm font-medium text-[#F4F4F5] transition-colors hover:border-[#8F2432] disabled:cursor-not-allowed disabled:opacity-40"
+          className="cursor-pointer rounded-none border border-[rgba(245,245,240,0.14)] bg-[#050505] px-5 py-2.5 furniture text-[#F5F5F0] transition-colors hover:bg-[#141414] disabled:cursor-not-allowed disabled:opacity-40"
         >
           Previous
         </button>
@@ -600,7 +600,7 @@ function ActiveQuiz({
             type="button"
             onClick={onSubmit}
             disabled={!allAnswered || isSubmitting}
-            className="cursor-pointer rounded-md bg-[#5C111B] px-6 py-2.5 text-sm font-semibold text-[#F4F4F5] transition-colors hover:bg-[#7A1C28] disabled:cursor-not-allowed disabled:opacity-60"
+            className="cursor-pointer rounded-none bg-[#EA580C] px-5 py-2.5 furniture font-bold text-[#050505] transition-colors hover:bg-[#F97316] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isSubmitting ? "Submitting…" : "Submit Answers"}
           </button>
@@ -608,7 +608,7 @@ function ActiveQuiz({
           <button
             type="button"
             onClick={() => onNavigate(current + 1)}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-[#5C111B] px-6 py-2.5 text-sm font-semibold text-[#F4F4F5] transition-colors hover:bg-[#7A1C28]"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-none bg-[#EA580C] px-5 py-2.5 furniture font-bold text-[#050505] transition-colors hover:bg-[#F97316]"
           >
             Next <IconChevronRight className="h-4 w-4" />
           </button>
@@ -632,12 +632,12 @@ function WaitingForOthers({
   onJoin: () => void;
 }) {
   return (
-    <section className="rounded-xl border border-[#2A2A2A] bg-[#161616] p-10 text-center">
-      <IconTrophy className="mx-auto h-10 w-10 text-[#C8323F]" />
-      <h2 className="mt-4 text-xl font-bold text-[#F4F4F5]">
+    <section className="rounded-none border border-[rgba(245,245,240,0.14)] bg-[#0D0D0D] p-10 text-center">
+      <IconTrophy className="mx-auto h-10 w-10 text-[#7A7A7A]" />
+      <h2 className="mt-4 text-xl font-bold text-[#F5F5F0]">
         {isPlayer ? "Answers submitted!" : "This match is in progress"}
       </h2>
-      <p className="mt-2 text-sm text-[#A1A1AA]">
+      <p className="mt-2 text-sm text-[#A3A3A3]">
         {isPlayer
           ? `Waiting for the other players to finish… (${finishedCount}/${total} done)`
           : "You are not a participant in this room."}
@@ -647,7 +647,7 @@ function WaitingForOthers({
           type="button"
           onClick={onJoin}
           disabled={isJoining}
-          className="mt-6 cursor-pointer rounded-md border border-[#2A2A2A] bg-[#0D0D0D] px-5 py-2.5 text-sm font-medium text-[#F4F4F5] transition-colors hover:border-[#8F2432] disabled:opacity-60"
+          className="mt-6 cursor-pointer rounded-none border border-[rgba(245,245,240,0.14)] bg-[#050505] px-5 py-2.5 furniture text-[#F5F5F0] transition-colors hover:bg-[#141414] disabled:opacity-60"
         >
           {isJoining ? "Joining…" : "Join this room"}
         </button>
@@ -699,7 +699,7 @@ function Results({
         rotate: (Math.random() - 0.5) * 540,
         delay: Math.random() * 0.25,
         color:
-          index % 3 === 0 ? "#C8323F" : index % 3 === 1 ? "#F4F4F5" : "#E0A82E",
+          index % 3 === 0 ? "#F97316" : index % 3 === 1 ? "#F5F5F0" : "#EA580C",
         round: index % 2 === 0,
         size: 3 + Math.floor(Math.random() * 4),
       })),
@@ -709,7 +709,7 @@ function Results({
   return (
     <div className="space-y-6">
       {mvp ? (
-        <section className="relative overflow-hidden rounded-xl border border-[#35290F] bg-gradient-to-br from-[#1C1608] to-[#0D0D0D] p-8 text-center">
+        <section className="relative overflow-hidden rounded-none border border-[rgba(245,245,240,0.14)] bg-[#0D0D0D] p-8 text-center">
           {!reduced ? (
             <div
               className="pointer-events-none absolute inset-0 overflow-hidden"
@@ -718,10 +718,7 @@ function Results({
               {confetti.map((particle) => (
                 <motion.span
                   key={particle.id}
-                  className={[
-                    "absolute",
-                    particle.round ? "rounded-full" : "rounded-[2px]",
-                  ].join(" ")}
+                  className="absolute rounded-none"
                   style={{
                     left: "50%",
                     top: 16,
@@ -753,8 +750,8 @@ function Results({
             </div>
           ) : null}
 
-          <IconCrown className="mx-auto h-12 w-12 text-[#E0A82E]" />
-          <p className="mt-3 text-xs font-semibold uppercase tracking-[0.3em] text-[#E0A82E]">
+          <IconCrown className="mx-auto h-12 w-12 text-[#EA580C]" />
+          <p className="mt-3 furniture text-[#EA580C]">
             MVP
           </p>
 
@@ -769,7 +766,7 @@ function Results({
                 cy="50"
                 r="45"
                 fill="none"
-                stroke="#2A2A2A"
+                stroke="#141414"
                 strokeWidth="6"
               />
               <motion.circle
@@ -777,7 +774,7 @@ function Results({
                 cy="50"
                 r="45"
                 fill="none"
-                stroke="#C8323F"
+                stroke="#EA580C"
                 strokeWidth="6"
                 strokeLinecap="round"
                 initial={{ pathLength: reduced ? ringRatio : 0 }}
@@ -792,26 +789,26 @@ function Results({
             />
           </div>
 
-          <h2 className="mt-4 text-2xl font-bold text-[#F4F4F5]">
+          <h2 className="mt-4 text-2xl font-bold text-[#F5F5F0]">
             {mvp.displayName}
           </h2>
-          <p className="mt-1 text-sm text-[#A1A1AA]">
-            <span className="font-semibold tabular-nums text-[#F4F4F5]">
+          <p className="mt-1 text-sm text-[#A3A3A3]">
+            <span className="font-display font-semibold tabular-nums text-[#F5F5F0]">
               {mvp.score}
             </span>{" "}
             / {total} correct
           </p>
-          <p className="mt-2 text-sm font-semibold tabular-nums text-[#E0A82E]">
+          <p className="mt-2 text-sm font-semibold tabular-nums text-[#EA580C]">
             +{xp} XP
           </p>
         </section>
       ) : null}
 
       {/* Leaderboard */}
-      <section className="rounded-xl border border-[#2A2A2A] bg-[#161616] p-6">
-        <h2 className="text-lg font-bold text-[#F4F4F5]">Final Leaderboard</h2>
+      <section className="rounded-none border border-[rgba(245,245,240,0.14)] bg-[#0D0D0D] p-6">
+        <h2 className="text-lg font-bold text-[#F5F5F0]">Final Leaderboard</h2>
         <motion.div
-          className="mt-4 space-y-2"
+          className="mt-4 divide-y divide-[rgba(245,245,240,0.14)] border-y border-[rgba(245,245,240,0.14)]"
           variants={staggerParent(0.05)}
           initial="hidden"
           animate="show"
@@ -821,13 +818,11 @@ function Results({
               key={player.displayName + index}
               variants={fadeUp(0.05 * index)}
               className={[
-                "flex items-center gap-3 rounded-lg border px-4 py-3",
-                player.isYou
-                  ? "border-[#8F2432] bg-[#5C111B]/20"
-                  : "border-[#2A2A2A] bg-[#0D0D0D]",
+                "flex items-center gap-3 px-1 py-3",
+                player.isYou ? "bg-[#141414]" : "",
               ].join(" ")}
             >
-              <span className="w-5 text-sm font-semibold text-[#A1A1AA]">
+              <span className="w-5 furniture tabular-nums text-[#EA580C]">
                 {index + 1}
               </span>
               <AvatarBubble
@@ -835,14 +830,17 @@ function Results({
                 avatarUrl={player.avatarUrl}
               />
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-medium text-[#F4F4F5]">
+                <p className="truncate text-sm font-medium text-[#F5F5F0]">
                   {player.displayName}
+                  {index === 0 ? (
+                    <span className="script-mark ml-2">MVP</span>
+                  ) : null}
                   {player.isYou ? (
-                    <span className="ml-2 text-xs text-[#A1A1AA]">(you)</span>
+                    <span className="ml-2 furniture text-[#7A7A7A]">(you)</span>
                   ) : null}
                 </p>
               </div>
-              <span className="text-sm font-semibold text-[#F4F4F5]">
+              <span className="text-sm font-semibold tabular-nums text-[#EA580C]">
                 {player.score} / {total}
               </span>
             </motion.div>
@@ -851,17 +849,17 @@ function Results({
       </section>
 
       {/* Answer review */}
-      <section className="rounded-xl border border-[#2A2A2A] bg-[#161616] p-6">
-        <h2 className="text-lg font-bold text-[#F4F4F5]">Answer Review</h2>
+      <section className="rounded-none border border-[rgba(245,245,240,0.14)] bg-[#0D0D0D] p-6">
+        <h2 className="text-lg font-bold text-[#F5F5F0]">Answer Review</h2>
         <div className="mt-4 space-y-4">
           {questions.map((question, qIndex) => {
             const yourAnswer = answers[qIndex] ?? null;
             return (
               <div
                 key={qIndex}
-                className="rounded-lg border border-[#2A2A2A] bg-[#0D0D0D] p-4"
+                className="rounded-none border border-[rgba(245,245,240,0.14)] bg-[#050505] p-4"
               >
-                <p className="text-sm font-medium text-[#F4F4F5]">
+                <p className="text-sm font-medium text-[#F5F5F0]">
                   {qIndex + 1}. {question.question}
                 </p>
                 <div className="mt-3 space-y-1.5">
@@ -872,12 +870,12 @@ function Results({
                       <div
                         key={oIndex}
                         className={[
-                          "flex items-center gap-2 rounded-md border px-3 py-2 text-sm",
+                          "flex items-center gap-2 rounded-none border px-3 py-2 text-sm",
                           isCorrect
                             ? "border-[#1E3A24] bg-[#1E3A24]/50 text-[#6BD68A]"
                             : isYours
-                              ? "border-[#8F2432] bg-[#5C111B]/25 text-[#F4F4F5]"
-                              : "border-[#2A2A2A] text-[#A1A1AA]",
+                              ? "border-[#7F1D1D] bg-[#7F1D1D]/40 text-[#F5F5F0]"
+                              : "border-[rgba(245,245,240,0.14)] text-[#A3A3A3]",
                         ].join(" ")}
                       >
                         <span>{option}</span>
@@ -885,7 +883,7 @@ function Results({
                           <IconCheck className="ml-auto h-4 w-4 shrink-0" />
                         ) : null}
                         {isYours && !isCorrect ? (
-                          <span className="ml-auto shrink-0 text-[10px] uppercase tracking-wide">
+                          <span className="ml-auto shrink-0 furniture">
                             Your pick
                           </span>
                         ) : null}
@@ -903,7 +901,7 @@ function Results({
         <motion.div whileTap={TAP_PRESS} className="inline-flex">
           <Link
             href="/boss-battles"
-            className="inline-flex items-center gap-2 rounded-md bg-[#5C111B] px-6 py-3 text-sm font-semibold text-[#F4F4F5] transition-colors hover:bg-[#7A1C28]"
+            className="inline-flex items-center gap-2 rounded-none bg-[#EA580C] px-5 py-2.5 furniture font-bold text-[#050505] transition-colors hover:bg-[#F97316]"
           >
             Back to Lobby <IconChevronRight className="h-4 w-4" />
           </Link>

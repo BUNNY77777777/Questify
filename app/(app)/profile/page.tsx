@@ -67,94 +67,91 @@ export default async function ProfilePage() {
   return (
     <div className="mx-auto w-full max-w-5xl space-y-6 px-6 py-10">
       <div className="mb-2">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8F2432]">
-          Profile
-        </p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-[#F4F4F5]">
+        <p className="furniture text-[#A3A3A3]">Profile</p>
+        <h1 className="mt-2 text-3xl font-bold tracking-tight text-[#F5F5F0]">
           Your Quest Card
         </h1>
       </div>
 
       <Reveal delay={0.05}>
-        <SpotlightCard className="flex flex-col items-center gap-8 rounded-md border border-[#2A2A2A] bg-[#161616] p-8 sm:flex-row sm:items-start sm:justify-between">
-        <ProfileAvatarFlip
-          displayName={displayName}
-          profilePictureUrl={profilePictureUrl}
-          avatarImageUrl={avatarImageUrl}
-          avatarLabel={avatarLabel}
-        />
+        <SpotlightCard className="flex flex-col items-center gap-8 rounded-none border border-[rgba(245,245,240,0.14)] bg-[#0D0D0D] p-8 sm:flex-row sm:items-start sm:justify-between">
+          <ProfileAvatarFlip
+            displayName={displayName}
+            profilePictureUrl={profilePictureUrl}
+            avatarImageUrl={avatarImageUrl}
+            avatarLabel={avatarLabel}
+          />
 
-        <div className="w-full max-w-sm space-y-4">
-          <div className="space-y-1">
-            <span className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#A1A1AA]">
-              Name
-            </span>
-            <p className="text-sm font-medium text-[#F4F4F5]">{displayName}</p>
+          <div className="w-full max-w-sm">
+            <dl className="divide-y divide-[rgba(245,245,240,0.14)] border-y border-[rgba(245,245,240,0.14)]">
+              <div className="flex items-baseline justify-between gap-4 py-3">
+                <dt className="furniture text-[#A3A3A3]">Name</dt>
+                <dd className="truncate text-sm font-medium text-[#F5F5F0]">
+                  {displayName}
+                </dd>
+              </div>
+
+              <div className="flex items-baseline justify-between gap-4 py-3">
+                <dt className="furniture text-[#A3A3A3]">Email</dt>
+                <dd className="truncate text-sm font-medium text-[#F5F5F0]">
+                  {email || "Not set"}
+                </dd>
+              </div>
+
+              <div className="flex items-baseline justify-between gap-4 py-3">
+                <dt className="furniture text-[#A3A3A3]">Profession</dt>
+                <dd className="truncate text-sm font-medium text-[#F5F5F0]">
+                  {profession || "Not set"}
+                </dd>
+              </div>
+
+              <div className="flex items-baseline justify-between gap-4 py-3">
+                <dt className="furniture text-[#A3A3A3]">Avatar</dt>
+                <dd className="truncate text-sm font-medium text-[#F5F5F0]">
+                  {avatarLabel ?? "Not selected"}
+                </dd>
+              </div>
+
+              {branch ? (
+                <div className="flex items-baseline justify-between gap-4 py-3">
+                  <dt className="furniture text-[#A3A3A3]">Branch / Field</dt>
+                  <dd className="truncate text-sm font-medium text-[#F5F5F0]">
+                    {branch}
+                  </dd>
+                </div>
+              ) : null}
+            </dl>
+
+            <Link
+              href="/onboarding"
+              className="mt-4 inline-flex w-full items-center justify-center rounded-none bg-[#EA580C] px-5 py-2.5 furniture font-bold text-[#050505] transition-colors hover:bg-[#F97316]"
+            >
+              Edit Profile
+            </Link>
           </div>
-
-          <div className="space-y-1">
-            <span className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#A1A1AA]">
-              Email
-            </span>
-            <p className="truncate text-sm font-medium text-[#F4F4F5]">
-              {email || "Not set"}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 gap-4">
-            <div className="space-y-1">
-              <span className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#A1A1AA]">
-                Profession
-              </span>
-              <p className="text-sm font-medium text-[#F4F4F5]">
-                {profession || "Not set"}
-              </p>
-            </div>
-
-            <div className="space-y-1">
-              <span className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#A1A1AA]">
-                Avatar
-              </span>
-              <p className="text-sm font-medium text-[#F4F4F5]">
-                {avatarLabel ?? "Not selected"}
-              </p>
-            </div>
-          </div>
-
-          {branch ? (
-            <div className="space-y-1">
-              <span className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#A1A1AA]">
-                Branch / Field
-              </span>
-              <p className="text-sm font-medium text-[#F4F4F5]">{branch}</p>
-            </div>
-          ) : null}
-
-          <Link
-            href="/onboarding"
-            className="mt-2 inline-flex w-full items-center justify-center rounded-md bg-[#5C111B] px-5 py-2.5 text-sm font-semibold text-[#F4F4F5] transition-colors hover:bg-[#7A1C28]"
-          >
-            Edit Profile
-          </Link>
-        </div>
         </SpotlightCard>
       </Reveal>
 
       <Reveal delay={0.1}>
-        <section className="rounded-md border border-[#2A2A2A] bg-[#161616] p-6">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#2A2A2A] pb-4">
+        <section className="rounded-none border border-[rgba(245,245,240,0.14)] bg-[#0D0D0D] p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[rgba(245,245,240,0.14)] pb-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8F2432]">
-                Streak Badges
-              </p>
-              <h2 className="mt-1 text-lg font-bold text-[#F4F4F5]">
-                {unlockedCount} of {badges.length} unlocked
+              <p className="furniture text-[#A3A3A3]">Streak Badges</p>
+              <h2 className="mt-1 text-lg font-bold text-[#F5F5F0]">
+                <span className="tabular-nums text-[#EA580C]">
+                  {unlockedCount}
+                </span>{" "}
+                of{" "}
+                <span className="tabular-nums text-[#EA580C]">
+                  {badges.length}
+                </span>{" "}
+                unlocked
               </h2>
             </div>
 
             <Link
               href="/rewards"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#C8323F] transition-colors hover:text-[#F4F4F5]"
+              className="inline-flex items-center gap-1 furniture text-[#F5F5F0] transition-colors hover:text-[#EA580C]"
             >
               View 30-Day Path <IconChevronRight className="h-3.5 w-3.5" />
             </Link>
@@ -164,25 +161,24 @@ export default async function ProfilePage() {
             {badges.map((badge) => (
               <div
                 key={badge.id}
-                style={
-                  badge.unlocked ? { borderColor: badge.border } : undefined
-                }
                 className={[
-                  "flex flex-col items-center rounded-lg border bg-[#0D0D0D] p-4 text-center",
-                  badge.unlocked ? "" : "border-[#2A2A2A] opacity-70",
+                  "flex flex-col items-center rounded-none border bg-[#050505] p-4 text-center",
+                  badge.unlocked
+                    ? "border-[#EA580C]"
+                    : "border-[rgba(245,245,240,0.14)] opacity-70",
                 ].join(" ")}
               >
                 <BadgeEmblem badge={badge} unlocked={badge.unlocked} size="md" />
-                <p className="mt-3 text-xs font-bold text-[#F4F4F5]">
+                <p className="mt-3 text-xs font-bold text-[#F5F5F0] tabular-nums">
                   {badge.days} Days
                 </p>
-                <p className="mt-0.5 text-[10px] text-[#A1A1AA]">
+                <p className="mt-0.5 text-[10px] text-[#A3A3A3]">
                   {badge.title.replace(/^\d+-Day\s+/, "")}
                 </p>
                 <span
                   className={[
-                    "mt-2 inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide",
-                    badge.unlocked ? "text-[#E0A82E]" : "text-[#71717A]",
+                    "mt-2 inline-flex items-center gap-1 furniture",
+                    badge.unlocked ? "text-[#EA580C]" : "text-[#A3A3A3]",
                   ].join(" ")}
                 >
                   {badge.unlocked ? (
@@ -191,7 +187,9 @@ export default async function ProfilePage() {
                     </>
                   ) : (
                     <>
-                      <IconLock className="h-3 w-3" /> {badge.daysRemaining}d left
+                      <IconLock className="h-3 w-3" />{" "}
+                      <span className="tabular-nums">{badge.daysRemaining}</span>
+                      d left
                     </>
                   )}
                 </span>

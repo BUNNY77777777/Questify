@@ -83,14 +83,14 @@ const AVATAR = "/avatars/avatar-3.png";
 
 // Soft crimson bloom sitting behind the hero avatar.
 const GLOW =
-  "radial-gradient(circle at 50% 50%, rgba(200,50,63,0.32) 0%, rgba(143,36,50,0.16) 34%, rgba(92,17,27,0.06) 56%, rgba(13,13,13,0) 74%)";
+  "radial-gradient(circle at 50% 50%, rgba(251,146,60,0.32) 0%, rgba(154,52,18,0.16) 34%, rgba(234,88,12,0.06) 56%, rgba(13,13,13,0) 74%)";
 
 // Thin orbital rings — sizes double as the CSS box; centring is done with
 // negative margins (not transforms) so GSAP is free to spin them.
 const RINGS = [
-  { size: 340, className: "border-dashed border-[#8F2432]/35" },
-  { size: 480, className: "border-[#C8323F]/20" },
-  { size: 620, className: "border-dashed border-[#8F2432]/25" },
+  { size: 340, className: "border-dashed border-[#9A3412]/35" },
+  { size: 480, className: "border-[#FB923C]/20" },
+  { size: 620, className: "border-dashed border-[#9A3412]/25" },
 ] as const;
 
 // Fan geometry — shared by the CSS default (static/reduced-motion state) and
@@ -112,14 +112,14 @@ function fanTransform(side: Side, row: number) {
 function FeatureCard({ feature }: { feature: Feature }) {
   const Icon = feature.Icon;
   return (
-    <article className="rounded-xl border border-[#2A2A2A] bg-[#161616] px-5 py-4">
+    <article className="rounded-xl border border-[#262626] bg-[#121212] px-5 py-4">
       <div className="flex items-center gap-2">
-        <Icon className="h-4 w-4 text-[#C8323F]" />
-        <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8F2432]">
+        <Icon className="h-4 w-4 text-[#FB923C]" />
+        <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9A3412]">
           {feature.eyebrow}
         </span>
       </div>
-      <h3 className="mt-2 text-sm font-semibold tracking-tight text-[#F4F4F5]">
+      <h3 className="mt-2 text-sm font-semibold tracking-tight text-[#FAFAFA]">
         {feature.title}
       </h3>
       <p className="mt-1 text-xs leading-relaxed text-[#A1A1AA]">
@@ -245,7 +245,7 @@ export default function ScrollFeatureSection({
   return (
     <section
       ref={sectionRef}
-      className={["relative w-full overflow-hidden bg-[#0D0D0D]", className]
+      className={["relative w-full overflow-hidden bg-[#050505]", className]
         .filter(Boolean)
         .join(" ")}
     >

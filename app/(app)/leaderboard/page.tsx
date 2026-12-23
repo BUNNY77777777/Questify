@@ -33,20 +33,18 @@ function PlayerAvatar({
   const box = size === "lg" ? "h-20 w-20" : "h-11 w-11";
   const textSize = size === "lg" ? "text-xl" : "text-sm";
   const isCharacterCutout = Boolean(entry.avatarUrl?.startsWith("/avatars/"));
+  const borderClass =
+    entry.rank === 1
+      ? "border-[#EA580C]"
+      : "border-[rgba(245,245,240,0.14)]";
 
   if (entry.avatarUrl) {
     return (
       <div
         className={[
-          "relative flex shrink-0 items-end justify-center overflow-hidden rounded-full border bg-[#0D0D0D]",
+          "relative flex shrink-0 items-end justify-center overflow-hidden rounded-none border bg-[#050505]",
           box,
-          entry.rank === 1
-            ? "border-[#E0A82E]"
-            : entry.rank === 2
-              ? "border-[#A1A1AA]"
-              : entry.rank === 3
-                ? "border-[#CD7F32]"
-                : "border-[#2A2A2A]",
+          borderClass,
         ].join(" ")}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -66,16 +64,10 @@ function PlayerAvatar({
   return (
     <div
       className={[
-        "flex shrink-0 items-center justify-center rounded-full border bg-[#1E1E1E] font-bold text-[#F4F4F5]",
+        "flex shrink-0 items-center justify-center rounded-none border bg-[#141414] font-bold text-[#F5F5F0]",
         box,
         textSize,
-        entry.rank === 1
-          ? "border-[#E0A82E]"
-          : entry.rank === 2
-            ? "border-[#A1A1AA]"
-            : entry.rank === 3
-              ? "border-[#CD7F32]"
-              : "border-[#2A2A2A]",
+        borderClass,
       ].join(" ")}
     >
       {initials(entry.displayName)}
@@ -84,10 +76,7 @@ function PlayerAvatar({
 }
 
 function rankAccent(rank: number): string {
-  if (rank === 1) return "text-[#E0A82E]";
-  if (rank === 2) return "text-[#D4D4D8]";
-  if (rank === 3) return "text-[#CD7F32]";
-  return "text-[#A1A1AA]";
+  return rank === 1 ? "text-[#EA580C]" : "text-[#A3A3A3]";
 }
 
 export default async function LeaderboardPage() {
@@ -109,33 +98,29 @@ export default async function LeaderboardPage() {
       {/* Header */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8F2432]">
-            Leaderboard
-          </p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-[#F4F4F5]">
+          <p className="furniture text-[#A3A3A3]">Leaderboard</p>
+          <h1 className="mt-2 text-3xl font-bold tracking-tight text-[#F5F5F0]">
             Top Adventurers
           </h1>
-          <p className="mt-1 text-sm text-[#A1A1AA]">
+          <p className="mt-1 text-sm text-[#A3A3A3]">
             Every player who has signed in to Questify, ranked by total XP earned.
           </p>
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="rounded-lg border border-[#2A2A2A] bg-[#161616] px-4 py-2 text-center">
-            <p className="text-[10px] uppercase tracking-wide text-[#A1A1AA]">
-              Players
-            </p>
-            <p className="inline-flex items-center gap-1.5 text-lg font-bold text-[#F4F4F5]">
-              <IconUsers className="h-4 w-4 text-[#C8323F]" />
+          <div className="rounded-none border border-[rgba(245,245,240,0.14)] bg-[#0D0D0D] px-4 py-2 text-center">
+            <p className="furniture text-[#A3A3A3]">Players</p>
+            <p className="inline-flex items-center gap-1.5 text-lg font-bold text-[#F5F5F0] tabular-nums">
+              <IconUsers className="h-4 w-4 text-[#7A7A7A]" />
               {entries.length}
             </p>
           </div>
           {me ? (
-            <div className="rounded-lg border border-[#8F2432] bg-[#5C111B]/25 px-4 py-2 text-center">
-              <p className="text-[10px] uppercase tracking-wide text-[#C9A9AF]">
-                Your Rank
+            <div className="rounded-none border border-[#EA580C] bg-[#0D0D0D] px-4 py-2 text-center">
+              <p className="furniture text-[#A3A3A3]">Your Rank</p>
+              <p className="text-lg font-bold text-[#EA580C] tabular-nums">
+                #{me.rank}
               </p>
-              <p className="text-lg font-bold text-[#F4F4F5]">#{me.rank}</p>
             </div>
           ) : null}
         </div>
@@ -152,23 +137,31 @@ export default async function LeaderboardPage() {
                 <SpotlightCard
                   key={entry.clerkUserId}
                   className={[
-                    "flex flex-col items-center rounded-xl border bg-[#161616] p-6 text-center",
+                    "relative flex flex-col items-center rounded-none border bg-[#0D0D0D] p-6 text-center",
+                    isFirst || isMe
+                      ? "border-[#EA580C]"
+                      : "border-[rgba(245,245,240,0.14)]",
                     isFirst
-                      ? "border-[#E0A82E]/70 sm:order-2 sm:py-8"
+                      ? "sm:order-2 sm:py-8"
                       : entry.rank === 2
-                        ? "border-[#2A2A2A] sm:order-1"
-                        : "border-[#2A2A2A] sm:order-3",
-                    isMe ? "ring-1 ring-[#8F2432]" : "",
+                        ? "sm:order-1"
+                        : "sm:order-3",
                   ].join(" ")}
                 >
+                  {isFirst ? (
+                    <span className="script-mark absolute right-5 top-4 text-2xl leading-none">
+                      MVP
+                    </span>
+                  ) : null}
+
                   <div className="mb-3 flex items-center gap-1.5">
                     {isFirst ? (
-                      <IconCrown className="h-5 w-5 text-[#E0A82E]" />
+                      <IconCrown className="h-5 w-5 text-[#EA580C]" />
                     ) : (
                       <IconTrophy className={`h-4 w-4 ${rankAccent(entry.rank)}`} />
                     )}
                     <span
-                      className={`text-xs font-bold uppercase tracking-[0.18em] ${rankAccent(
+                      className={`furniture font-bold ${rankAccent(
                         entry.rank
                       )}`}
                     >
@@ -178,25 +171,25 @@ export default async function LeaderboardPage() {
 
                   <PlayerAvatar entry={entry} size="lg" />
 
-                  <p className="mt-4 max-w-full truncate text-base font-bold text-[#F4F4F5]">
+                  <p className="font-display mt-4 max-w-full truncate text-base font-bold text-[#F5F5F0]">
                     {entry.displayName}
                     {isMe ? (
-                      <span className="ml-1.5 rounded bg-[#5C111B] px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#F4F4F5]">
+                      <span className="ml-1.5 rounded-none bg-[#EA580C] px-1.5 py-0.5 furniture font-bold text-[#050505]">
                         You
                       </span>
                     ) : null}
                   </p>
                   {entry.avatarLabel ? (
-                    <p className="mt-0.5 text-xs text-[#A1A1AA]">
+                    <p className="mt-0.5 text-xs text-[#A3A3A3]">
                       {entry.avatarLabel}
                     </p>
                   ) : null}
 
-                  <p className="mt-4 inline-flex items-center gap-1 text-xl font-bold text-[#F4F4F5]">
-                    <IconBolt className="h-4 w-4 text-[#E0A82E]" />
+                  <p className="mt-4 inline-flex items-center gap-1 text-xl font-bold text-[#EA580C] tabular-nums">
+                    <IconBolt className="h-4 w-4" />
                     {entry.xp} XP
                   </p>
-                  <p className="mt-1 text-xs text-[#A1A1AA]">
+                  <p className="mt-1 text-xs text-[#A3A3A3]">
                     Lv.{entry.level} · {entry.streak}{" "}
                     {entry.streak === 1 ? "day" : "days"} streak
                   </p>
@@ -209,18 +202,16 @@ export default async function LeaderboardPage() {
 
       {/* Full Rankings Table */}
       <Reveal delay={0.08}>
-        <section className="overflow-hidden rounded-xl border border-[#2A2A2A] bg-[#161616]">
-          <div className="flex items-center justify-between border-b border-[#2A2A2A] px-5 py-4">
-            <h2 className="text-sm font-bold uppercase tracking-[0.16em] text-[#F4F4F5]">
-              All Players
-            </h2>
-            <span className="text-xs text-[#A1A1AA]">
+        <section className="overflow-hidden rounded-none border border-[rgba(245,245,240,0.14)] bg-[#0D0D0D]">
+          <div className="flex items-center justify-between border-b border-[rgba(245,245,240,0.14)] px-5 py-4">
+            <h2 className="furniture text-[#F5F5F0]">All Players</h2>
+            <span className="furniture text-[#A3A3A3]">
               Ranked by total XP
             </span>
           </div>
 
           {entries.length > 0 ? (
-            <div className="divide-y divide-[#2A2A2A]">
+            <div className="divide-y divide-[rgba(245,245,240,0.14)]">
               {entries.map((entry) => {
                 const isMe = entry.clerkUserId === userId;
                 return (
@@ -228,29 +219,29 @@ export default async function LeaderboardPage() {
                     key={entry.clerkUserId}
                     className={[
                       "flex items-center gap-4 px-5 py-3.5 transition-colors",
-                      isMe ? "bg-[#5C111B]/20" : "hover:bg-[#0D0D0D]/60",
+                      isMe ? "bg-[#141414]" : "hover:bg-[#141414]",
                     ].join(" ")}
                   >
                     <span
-                      className={`w-8 shrink-0 text-center text-sm font-bold ${rankAccent(
+                      className={`w-8 shrink-0 text-center furniture font-bold tabular-nums ${rankAccent(
                         entry.rank
                       )}`}
                     >
-                      #{entry.rank}
+                      {String(entry.rank).padStart(2, "0")}
                     </span>
 
                     <PlayerAvatar entry={entry} />
 
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-semibold text-[#F4F4F5]">
+                      <p className="truncate text-sm font-semibold text-[#F5F5F0]">
                         {entry.displayName}
                         {isMe ? (
-                          <span className="ml-2 rounded bg-[#5C111B] px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#F4F4F5]">
+                          <span className="ml-2 rounded-none bg-[#EA580C] px-1.5 py-0.5 furniture font-bold text-[#050505]">
                             You
                           </span>
                         ) : null}
                       </p>
-                      <p className="truncate text-xs text-[#A1A1AA]">
+                      <p className="truncate text-xs text-[#A3A3A3]">
                         {entry.avatarLabel ? `${entry.avatarLabel} · ` : ""}
                         Lv.{entry.level} · {entry.totalQuizzes}{" "}
                         {entry.totalQuizzes === 1 ? "quest" : "quests"}
@@ -258,15 +249,15 @@ export default async function LeaderboardPage() {
                       </p>
                     </div>
 
-                    <div className="hidden items-center gap-1 text-xs text-[#A1A1AA] sm:flex">
-                      <IconFlame className="h-4 w-4 text-[#E06A2B]" />
-                      <span>
+                    <div className="hidden items-center gap-1 text-xs text-[#A3A3A3] sm:flex">
+                      <IconFlame className="h-4 w-4 text-[#7A7A7A]" />
+                      <span className="tabular-nums">
                         {entry.streak} {entry.streak === 1 ? "day" : "days"}
                       </span>
                     </div>
 
                     <div className="w-24 shrink-0 text-right">
-                      <p className="text-sm font-bold text-[#F4F4F5]">
+                      <p className="text-sm font-bold text-[#EA580C] tabular-nums">
                         {entry.xp} XP
                       </p>
                     </div>
@@ -276,16 +267,16 @@ export default async function LeaderboardPage() {
             </div>
           ) : (
             <div className="px-6 py-12 text-center">
-              <IconTrophy className="mx-auto h-8 w-8 text-[#A1A1AA]" />
-              <p className="mt-3 text-sm font-semibold text-[#F4F4F5]">
+              <IconTrophy className="mx-auto h-8 w-8 text-[#7A7A7A]" />
+              <p className="mt-3 text-sm font-semibold text-[#F5F5F0]">
                 No players on the board yet
               </p>
-              <p className="mt-1 text-xs text-[#A1A1AA]">
+              <p className="mt-1 text-xs text-[#A3A3A3]">
                 Complete a quiz to claim the #1 spot.
               </p>
               <Link
                 href="/quizzes"
-                className="mt-5 inline-flex items-center gap-2 rounded-md bg-[#5C111B] px-5 py-2.5 text-sm font-semibold text-[#F4F4F5] transition-colors hover:bg-[#7A1C28]"
+                className="mt-5 inline-flex items-center gap-2 rounded-none bg-[#EA580C] px-5 py-2.5 furniture font-bold text-[#050505] transition-colors hover:bg-[#F97316]"
               >
                 Start a Quest <IconChevronRight className="h-4 w-4" />
               </Link>

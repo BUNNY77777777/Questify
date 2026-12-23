@@ -154,23 +154,23 @@ export default function AvatarSelector({
         onClick={() => setPendingAvatar(avatar)}
         aria-pressed={isSelected}
         className={[
-          // Animation 2: subtle scale/lift (1.03x) + crisp #7A1C28 underline/border reveal
-          "group relative flex w-[160px] flex-col items-center rounded-md border bg-[#0D0D0D] p-4 text-center transition-all duration-200 ease-out focus:outline-none focus-visible:ring-1 focus-visible:ring-[#8F2432] sm:w-[190px]",
+          // Animation 2: subtle scale/lift (1.03x) + crisp #F97316 underline/border reveal
+          "group relative flex w-[160px] flex-col items-center rounded-none border bg-[#050505] p-4 text-center transition-all duration-200 ease-out focus:outline-none focus-visible:border-[#EA580C] sm:w-[190px]",
           isSelected
-            ? "border-[#8F2432] bg-[#161616]"
-            : "border-[#2A2A2A]",
+            ? "border-[#EA580C] bg-[#141414]"
+            : "border-[rgba(245,245,240,0.14)]",
           isDisabled
             ? "cursor-not-allowed opacity-70"
-            : "cursor-pointer hover:-translate-y-0.5 hover:scale-[1.03] hover:border-[#7A1C28]",
+            : "cursor-pointer hover:-translate-y-0.5 hover:scale-[1.03] hover:border-[#F97316]",
         ].join(" ")}
       >
         {isSelected ? (
-          <span className="absolute top-2.5 right-2.5 rounded border border-[#8F2432] bg-[#5C111B] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#F4F4F5]">
+          <span className="absolute top-2.5 right-2.5 rounded-none border border-[#EA580C] bg-[#141414] px-2 py-0.5 furniture text-[#EA580C]">
             {status.avatarLocked ? "Locked" : "Selected"}
           </span>
         ) : null}
 
-        <div className="flex h-40 w-full items-end justify-center overflow-hidden rounded bg-[#161616] pt-2">
+        <div className="flex h-40 w-full items-end justify-center overflow-hidden rounded-none bg-[#0D0D0D] pt-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={avatar.imageUrl}
@@ -181,12 +181,12 @@ export default function AvatarSelector({
 
         <span
           className={[
-            "mt-3 border-b-2 pb-1 text-sm font-medium text-[#F4F4F5] transition-colors duration-200",
+            "mt-3 border-b-2 pb-1 text-sm font-medium text-[#F5F5F0] transition-colors duration-200",
             isSelected
-              ? "border-[#7A1C28]"
+              ? "border-[#F97316]"
               : isDisabled
                 ? "border-transparent"
-                : "border-transparent group-hover:border-[#7A1C28]",
+                : "border-transparent group-hover:border-[#F97316]",
           ].join(" ")}
         >
           {avatar.label}
@@ -198,19 +198,19 @@ export default function AvatarSelector({
   return (
     <div className="space-y-6">
       {/* 7-day window notice + clean days remaining / lock indicator */}
-      <div className="flex flex-col gap-4 rounded-md border border-[#2A2A2A] bg-[#0D0D0D] p-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm leading-relaxed text-[#A1A1AA]">
+      <div className="flex flex-col gap-4 rounded-none border border-[rgba(245,245,240,0.14)] bg-[#050505] p-4 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-sm leading-relaxed text-[#A3A3A3]">
           You have 7 days from your initial selection to change your avatar.
           After this period, your avatar will be permanently locked.
         </p>
 
         <div className="shrink-0">
           {status.avatarLocked ? (
-            <span className="inline-flex items-center gap-1.5 rounded border border-[#8F2432] bg-[#5C111B] px-3 py-1.5 text-xs font-semibold text-[#F4F4F5]">
+            <span className="inline-flex items-center gap-1.5 rounded-none border border-[#EA580C] bg-[#141414] px-3 py-1.5 furniture text-[#F5F5F0]">
               Avatar permanently locked
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1.5 rounded border border-[#2A2A2A] bg-[#161616] px-3 py-1.5 text-xs font-semibold text-[#F4F4F5]">
+            <span className="inline-flex items-center gap-1.5 rounded-none border border-[rgba(245,245,240,0.14)] bg-[#0D0D0D] px-3 py-1.5 furniture text-[#F5F5F0]">
               {status.avatarConfirmedAt ? daysLabel : "7 days left to change"}
             </span>
           )}
@@ -218,19 +218,19 @@ export default function AvatarSelector({
       </div>
 
       {error ? (
-        <div className="rounded-md border border-[#8F2432] bg-[#5C111B]/25 px-4 py-3 text-sm text-[#F4F4F5]">
+        <div className="rounded-none border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-300">
           {error}
         </div>
       ) : null}
 
       {successMessage ? (
-        <div className="rounded-md border border-[#2A2A2A] bg-[#0D0D0D] px-4 py-3 text-sm text-[#F4F4F5]">
+        <div className="rounded-none border border-[rgba(245,245,240,0.14)] bg-[#0D0D0D] px-4 py-3 text-sm text-[#F5F5F0]">
           {successMessage}
         </div>
       ) : null}
 
       {isLoading ? (
-        <p className="text-sm text-[#A1A1AA]">Loading avatar status…</p>
+        <p className="text-sm text-[#A3A3A3]">Loading avatar status…</p>
       ) : null}
 
       {/* Stacked top-and-bottom (upside & downside) layout */}
@@ -241,7 +241,7 @@ export default function AvatarSelector({
 
         {bottomAvatars.length > 0 ? (
           <>
-            <div className="mx-auto h-px w-full max-w-2xl bg-[#2A2A2A]" />
+            <div className="mx-auto h-px w-full max-w-2xl bg-[rgba(245,245,240,0.14)]" />
             <div className="flex flex-wrap items-stretch justify-center gap-4">
               {bottomAvatars.map((avatar) => renderAvatarCard(avatar))}
             </div>
@@ -261,10 +261,10 @@ export default function AvatarSelector({
           }}
         >
           <div
-            className="animate-modal-enter w-full max-w-md rounded-md border border-[#2A2A2A] bg-[#161616] p-6 text-center"
+            className="animate-modal-enter w-full max-w-md rounded-none border border-[rgba(245,245,240,0.14)] bg-[#0D0D0D] p-6 text-center"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="mx-auto mb-4 flex h-40 w-40 items-end justify-center overflow-hidden rounded border border-[#2A2A2A] bg-[#0D0D0D] p-2">
+            <div className="mx-auto mb-4 flex h-40 w-40 items-end justify-center overflow-hidden rounded-none border border-[rgba(245,245,240,0.14)] bg-[#050505] p-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={pendingAvatar.imageUrl}
@@ -275,12 +275,12 @@ export default function AvatarSelector({
 
             <h3
               id="avatar-confirm-title"
-              className="text-lg font-semibold text-[#F4F4F5]"
+              className="font-display text-lg font-semibold text-[#F5F5F0]"
             >
               {pendingAvatar.label}
             </h3>
 
-            <p className="mt-2 text-sm text-[#A1A1AA]">
+            <p className="mt-2 text-sm text-[#A3A3A3]">
               Are you sure you want to select this avatar as your permanent
               avatar?
             </p>
@@ -290,7 +290,7 @@ export default function AvatarSelector({
                 type="button"
                 disabled={isSubmitting}
                 onClick={() => setPendingAvatar(null)}
-                className="cursor-pointer rounded-md border border-[#2A2A2A] bg-[#0D0D0D] px-5 py-2.5 text-sm font-medium text-[#F4F4F5] transition-colors hover:border-[#8F2432] disabled:cursor-not-allowed disabled:opacity-50"
+                className="cursor-pointer rounded-none border border-[rgba(245,245,240,0.14)] bg-[#050505] px-5 py-2.5 furniture text-[#F5F5F0] transition-colors hover:bg-[#141414] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Go Back
               </button>
@@ -298,7 +298,7 @@ export default function AvatarSelector({
                 type="button"
                 disabled={isSubmitting}
                 onClick={handleConfirm}
-                className="cursor-pointer rounded-md bg-[#5C111B] px-5 py-2.5 text-sm font-semibold text-[#F4F4F5] transition-colors hover:bg-[#7A1C28] disabled:cursor-not-allowed disabled:opacity-60"
+                className="cursor-pointer rounded-none bg-[#EA580C] px-5 py-2.5 furniture font-bold text-[#050505] transition-colors hover:bg-[#F97316] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {isSubmitting ? "Confirming…" : "Confirm Selection"}
               </button>
